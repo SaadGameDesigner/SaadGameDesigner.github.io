@@ -1,0 +1,43 @@
+.case .wrap{max-width:1360px}
+.case header,.case footer,.case-actions{font-weight:650;letter-spacing:-.03em;gap:22px}
+.case header{border-bottom:1px solid var(--line)}
+.case a:not(.pill):hover{color:#bb3700}
+.case-intro,.notes{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center}
+.case section{padding-block:clamp(48px,6vw,98px)}
+.case section+section,.case footer{border-top:1px solid var(--line)}
+.case h1{font-size:clamp(50px,6vw,100px);line-height:.98;letter-spacing:-.075em;margin:24px 0}
+.case h2{font-size:clamp(32px,3.7vw,60px);line-height:1.05}
+.case p{font-size:clamp(17px,1.4vw,22px);line-height:1.55;letter-spacing:-.025em;color:#44443e}
+.category,.case figcaption{font:600 12px/1.5 monospace;letter-spacing:.055em;text-transform:uppercase;color:#595955}
+.category{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.category:before{content:'';width:9px;height:9px;background:var(--accent);border-radius:50%}
+.case-actions{display:flex;align-items:center;flex-wrap:wrap;margin-top:30px}
+.case-actions svg{width:16px}
+.case figure{margin:0}
+.case figure img,.case video{display:block;width:100%;height:auto;border-radius:16px}
+.case figcaption{margin-top:12px}
+.notes{align-items:start;row-gap:52px}
+#demo{max-width:100%}
+#demo h2{margin:20px 0;max-width:24ch}
+#scenario{max-width:66ch}
+#demo figure{margin:40px auto;max-width:960px}
+.case video{max-height:80svh;aspect-ratio:16/9;background:#182537}
+#clip{font:400 15px/1.5 'DM Sans Variable',sans-serif;text-transform:none;letter-spacing:0}
+.case ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:0;margin:0;list-style:none;counter-reset:step}
+.case li{color:#484844;line-height:1.55;border-top:1px solid var(--line);padding-top:20px;counter-increment:step}
+.case li:before{content:counter(step,decimal-leading-zero);font:bold 16px monospace;color:#ba3500}
+.case h3{font-size:clamp(22px,2vw,32px);margin:12px 0 8px;color:var(--ink);line-height:1.15;letter-spacing:-.05em}
+.case footer:not([hidden]){display:flex;justify-content:space-between;align-items:center;padding:40px 0}
+#next-project{text-align:right}
+@media(max-width:850px){
+ .case-intro,.notes,.case ol{grid-template-columns:1fr;gap:28px}
+ .case h1{font-size:clamp(44px,10vw,68px)}
+ .case header,.case-actions,.case footer{font-size:14px;gap:14px}
+ .notes{gap:16px}
+ .notes p+h2{margin-top:18px}
+ .case-actions{margin-top:20px}
+ .case-actions .pill{padding-inline:16px;gap:8px}
+ .case .brand{margin:0}
+ .case header{justify-content:space-between}
+ .case .back{white-space:nowrap}
+}

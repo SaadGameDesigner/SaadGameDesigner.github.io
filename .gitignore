@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+
+.mock-tools/
+
+# Local backups, duplicate originals and unused artwork
+/portfolio-v1.zip
+/portfolio-v2.zip
+/Image/
+/assets/legacy/
+
+# Keep the upload instructions, but leave future drafts on this computer
+/assets/incoming/*
+!/assets/incoming/README.txt
