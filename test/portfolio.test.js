@@ -38,6 +38,10 @@ test('Featured case studies have distinct routes and local video assets', () => 
   for(const p of projects){
     assert.match(p.slug,/^[a-z0-9-]+$/)
     assert.ok(p.summary && p.role && p.scenario && p.clip && p.steps.length)
+    if (p.portrait) {
+      assert.equal(p.sideImages.length, 2)
+      for (const image of p.sideImages) assert.ok(existsSync('assets/'+image), image)
+    }
     assert.ok(existsSync('assets/'+p.video+'.webp'))
     assert.equal(readFileSync('assets/'+p.video+'.mp4').toString('ascii',4,8),'ftyp')
   }

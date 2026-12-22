@@ -59,7 +59,7 @@ export function mountArchive(root, items, media) {
     photo.alt = item.alt
     preview.querySelector('.print-image').replaceChildren(photo)
     preview.querySelector('strong').textContent = item.name
-    preview.querySelector('small').textContent = item.description
+    preview.querySelector('small').textContent = item.brief
     preview.setAttribute('aria-label', 'View ' + item.name)
     preview.style.setProperty('--angle', index % 2 ? '-2deg' : '2deg')
   }
@@ -75,6 +75,14 @@ export function mountArchive(root, items, media) {
     dialog.querySelector('small').textContent = item.kind
     dialog.querySelector('h2').textContent = item.name
     dialog.querySelector('p').textContent = item.description
+    const platform = dialog.querySelector('dd:last-child')
+    platform.previousElementSibling.hidden = platform.hidden = !item.platform
+    platform.textContent = item.platform || ''
+    dialog.querySelector('ul').replaceChildren(...item.skills.map(skill => {
+      const tag = document.createElement('li')
+      tag.textContent = skill
+      return tag
+    }))
     dialog.querySelector('output').textContent = number(active+1) + ' / ' + number(items.length)
     if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0

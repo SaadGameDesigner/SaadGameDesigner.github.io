@@ -21,7 +21,7 @@
         <h1></h1>
         <p id="summary"></p>
         <div class="case-actions">
-          <a class="pill" href="#player">Watch mockup <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg></a>
+          <a class="pill" href="#player"><span id="watch-label"></span> <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg></a>
           <a id="play" target="_blank" rel="noopener" hidden></a>
         </div>
       </div>
@@ -35,18 +35,18 @@
       <p id="role"></p>
     </section>
     <section id="demo">
-      <div class="category">Design study · Mock content</div>
+      <div class="category"></div>
       <h2 id="challenge"></h2>
       <p id="scenario"></p>
       <figure>
-        <video id="player" controls playsinline preload="metadata" aria-label="Silent design mockup" aria-describedby="clip"></video>
+        <video id="player" controls playsinline preload="metadata" aria-describedby="clip"></video>
         <figcaption id="clip"></figcaption>
       </figure>
       <ol></ol>
     </section>
     <section class="notes">
-      <h2>Design decision</h2><p id="decision"></p>
-      <h2>Next playtest</h2><p id="next"></p>
+      <h2 id="decision-title"></h2><p id="decision"></p>
+      <h2 id="next-title"></h2><p id="next"></p>
     </section>
   </main>
   <footer class="wrap"><a class="back" href="./index.html#work">← Selected work</a><a id="next-project"></a></footer>

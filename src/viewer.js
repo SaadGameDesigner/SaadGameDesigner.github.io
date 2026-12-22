@@ -1,3 +1,5 @@
+import { framePortraits } from './media.js'
+
 export function mountViewer(root, projects, media) {
   const template = root.querySelector('template')
   const status = root.querySelector('.work-status')
@@ -16,6 +18,7 @@ export function mountViewer(root, projects, media) {
     const image = screen.querySelector('img')
     image.src = media(project.image)
     image.alt = project.alt
+    framePortraits(image, project)
     card.querySelector('.card-brief').textContent = project.brief || project.summary
     card.querySelector('.readout span').textContent = project.caption
     card.querySelector('.readout b').textContent = number(index+1) + ' / ' + number(count)
@@ -87,5 +90,5 @@ export function mountViewer(root, projects, media) {
     event.preventDefault()
     select(current + (event.key === 'ArrowRight' ? 1 : -1))
   })
-  select(Math.max(0, projects.findIndex(item => item.slug === requested)))
+  select(Math.max(0, projects.findIndex(item => item.slug === requested || item.previousSlug === requested)))
 }

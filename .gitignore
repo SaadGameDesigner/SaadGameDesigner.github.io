@@ -15,3 +15,10 @@ dist/
 # Keep the upload instructions, but leave future drafts on this computer
 /assets/incoming/*
 !/assets/incoming/README.txt
+
+# Local recording and duplicate screenshot. Publish the optimized video and one home screen.
+/assets/videos/Life Skill Adventure GameClip.mp4
+/assets/videos/Life Skill Adventure SS.png
+
+# Original Unity editor capture. The site uses the cropped portrait MP4.
+/assets/videos/MY_GAME - MainMenuScene - Android - Unity 6.0 (6000.0.71f1) _DX11_ 2026-12-22 18-13-12.mp4

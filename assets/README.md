@@ -6,9 +6,9 @@ Drop new material into **incoming/** and tell me which project it belongs to. A 
 
 | Project | screenshots/ | videos/ (clip and poster) |
 | --- | --- | --- |
-| Save Your Lucky Number | lucky-select.webp for the card, lucky-gameplay.webp for details | dash.mp4 and dash.webp |
-| Find the Difference | difference-concept.webp | puzzle.mp4 and puzzle.webp |
-| Little Town Learning | town-concept.webp | shopping.mp4 and shopping.webp |
+| Save Your Lucky Number | lucky-select.webp for the card, lucky-gameplay.webp for details | SaveLuckNumber_Clip.mp4 and SaveLuckNumber_Clip.webp |
+| Find the Difference | Screenshot 2026-12-22 181417.png and difference-living-room.webp | find-the-difference.mp4 and find-the-difference.webp |
+| Life Skills Adventure | Life Skill Adventure Game.png | life-skills-adventure.mp4 and life-skills-adventure.webp |
 
 - **archive/** holds the six earlier project screenshots.
 - **profile/Profile_Pic.jpeg** is the live portrait. The original in Image/ is preserved.
