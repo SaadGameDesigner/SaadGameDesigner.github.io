@@ -105,3 +105,141 @@
  .case td span{gap:3px}
  .case td i{width:8px;height:8px}
 }
+
+/* Save Your Lucky Number */
+.rescue figure{margin:0}
+.rescue h1{margin:0 0 32px}
+.rescue .overview{max-width:80ch}
+.rescue #role{margin-top:12px}
+.rescue .byline{font-weight:600;color:var(--ink);margin:22px 0 4px;font-size:16px}
+.rescue .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:24px 0 32px}
+.rescue .cover{width:auto;border-radius:32px}
+.rescue .watch{position:static;background:var(--ink);color:white;box-shadow:none}
+.rescue .cover:is(:hover,:focus-visible) .watch{color:var(--ink)}
+.rescue main a{display:inline-block;font-weight:600;border-bottom:2px solid var(--accent);padding-block:6px}
+.rescue #play{margin:0}
+.rescue .opening figure{max-width:960px}
+.rescue figure img{width:100%;height:auto;border-radius:10px}
+.rescue figcaption,.rescue .rescue-diagrams>p{font-size:15px;color:var(--muted);line-height:1.4;margin-top:10px}
+.rescue h3,.rescue .credits h2{font-size:clamp(21px,1.7vw,26px);line-height:1.25;letter-spacing:-.035em;font-weight:600;margin:0}
+.rescue h3+p{margin-top:8px}
+.rescue p+a{margin-top:12px}
+.rescue a+h3{margin-top:32px}
+.rescue .analysis{row-gap:32px}
+.rescue-diagrams{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px 6%}
+.rescue-diagrams>p{grid-column:1/-1;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.rescue .rescue-diagrams figcaption{color:var(--ink);font-size:18px;font-weight:600;margin:0}
+.rescue-diagrams svg{width:100%;height:auto;max-width:450px;margin:16px auto 0;font-size:15px;text-anchor:middle;font-weight:500}
+.rescue-diagrams .danger{stroke:var(--rust);stroke-width:2;stroke-dasharray:4}
+.rescue-diagrams .push,.rescue-diagrams .destination,.rescue-diagrams .shockwave{fill:none;stroke:var(--accent);stroke-width:3}
+.rescue-diagrams .destination{stroke-dasharray:5}
+.rescue-diagrams .shockwave{stroke-width:1.5}
+.rescue .timeline{margin-top:28px}
+.rescue .timeline ol{display:flex;gap:clamp(6px,1vw,16px);flex-wrap:wrap;padding:0;list-style:none;font-size:clamp(16px,1.55vw,22px);margin:6px 0 0}
+.rescue .timeline li+li::before{content:'→';color:var(--rust);margin-right:clamp(6px,1vw,16px)}
+.rescue .arena{position:relative;container-type:inline-size}
+.rescue .arena span{position:absolute;left:70.6%;top:6.4cqw;transform:translateX(-50%);color:white;font-weight:600;font-size:clamp(12px,3cqw,20px);white-space:nowrap;text-shadow:0 1px 3px black}
+.rescue .arena span::before{content:'';display:block;width:2px;height:3cqw;background:white;margin:0 auto 2px}
+.rescue .credits p{font-size:16px;max-width:78ch;margin:10px 0 14px}
+@media(max-width:800px){
+ .rescue .rescue-diagrams{grid-template-columns:100%}
+ .rescue .actions{gap:12px 16px;font-size:14px}
+ .rescue .watch{padding:12px}
+ .rescue .analysis{row-gap:24px}
+}
+@media print{
+ .rescue .actions button,.rescue #moment,.rescue dialog{display:none}
+ .rescue .opening figure{max-width:70%}
+ .rescue figure,.rescue .rescue-diagrams,.rescue section[aria-labelledby="decisionTitle"]{break-inside:avoid}
+ .rescue main section{padding-block:18px}
+ .rescue .analysis{grid-template-columns:1fr 1fr;gap:24px}
+ .rescue .rescue-diagrams{grid-template-columns:1fr 1fr}
+ .rescue main p{font-size:11pt}
+}
+
+/* Find the Difference */
+.puzzle h1{margin:0 0 18px}
+.puzzle .overview{display:grid;grid-template-columns:minmax(0,78ch) auto;gap:14px 5%;align-items:center;justify-content:space-between}
+.puzzle .byline{grid-column:1/-1;font-size:16px;font-weight:600;color:var(--ink)}
+.puzzle #summary,.puzzle #role{grid-column:1}
+.puzzle .cover{grid-column:2;grid-row:3;width:max-content;border-radius:32px}
+.puzzle .watch{position:static;background:var(--ink);color:white;box-shadow:none}
+.puzzle .cover:is(:hover,:focus-visible) .watch{color:var(--ink)}
+.puzzle .portrait-strip{max-width:820px;margin-top:32px}
+.puzzle .portrait-strip img{border-radius:10px}
+.puzzle #choices p{margin:0}
+.puzzle #choices p+p{margin-top:16px}
+.puzzle th,.puzzle td{padding-block:10px}
+.puzzle thead th{padding-top:0}
+@media(max-width:800px){
+ .puzzle .overview{display:flex;flex-direction:column;align-items:flex-start}
+ .puzzle .cover{margin-top:6px}
+ .puzzle .portrait-strip{margin-top:24px}
+ .puzzle .portrait-strip img{border-radius:5px}
+ .puzzle table{font-size:16px}
+}
+@media print{
+ .puzzle .cover,.puzzle #moment,.puzzle dialog{display:none}
+ .puzzle .overview{display:block}
+ .puzzle #summary{margin-block:10px}
+ .puzzle .portrait-strip{max-width:14cm;margin-top:16px}
+ .puzzle main section{padding-block:18px}
+ .puzzle .shelf,.puzzle table,.puzzle #progression,.puzzle .reflection{break-inside:avoid}
+ .puzzle h2{break-after:avoid;font-size:20pt}
+ .puzzle main p{font-size:11pt}
+ .puzzle .analysis,.puzzle .reflection{grid-template-columns:1fr 1.2fr;gap:20px}
+ .puzzle th,.puzzle td{padding-block:5px;font-size:10pt}
+}
+
+/* Life Skills Adventure */
+.town h1{margin:0 0 14px}
+.town .subtitle{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.035em}
+.town .context{flex-wrap:wrap;gap:4px 24px;margin:12px 0 36px}
+.town .context p{font-size:16px}
+.town .context p:last-child{font-weight:600;color:var(--ink)}
+.town .spread{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:7%}
+.town #role{margin-top:16px}
+.town .cover{margin-top:24px;width:max-content;border-radius:32px}
+.town .watch{position:static;background:var(--ink);color:white;box-shadow:none}
+.town .cover:is(:hover,:focus-visible) .watch{color:var(--ink)}
+.town #cover{width:100%;margin-top:24px;border-radius:10px}
+.town #moment,.town .town-moment,.town .toy{font-size:16px;line-height:1.45;font-weight:500;gap:12px}
+.town #moment,.town .town-moment{display:grid;grid-template-columns:auto 1fr;margin:0}
+.town .town-moment video{grid-column:1/-1;border-radius:12px;max-height:none;pointer-events:none}
+.town .toy{margin-top:18px}
+.town .analysis[aria-labelledby="decisionTitle"]{align-items:center}
+.town .chapters{align-items:center}
+.town .chapters p{font-size:16px}
+@media(max-width:800px){
+ .town .spread{grid-template-columns:100%;gap:24px}
+ .town .context{flex-direction:column;align-items:start;margin:10px 0 28px}
+ .town .analysis p{margin-top:14px}
+ .town #moment,.town .town-moment,.town .toy{font-size:15px;gap:10px}
+ .town .town-moment video{border-radius:8px}
+ .town #cover{max-width:400px}
+}
+@media print{
+ .town .cover,.town .toy,.town dialog{display:none}
+ .town .context{margin:8px 0 18px;flex-direction:row}
+ .town .opening .spread{display:block}
+ .town .analysis[aria-labelledby="decisionTitle"]{break-before:page}
+ .town #moment{max-width:14cm}
+ .town #moment,.town .town-moment{font-size:10pt;margin-top:10px}
+ .town .town-moment .time:before{display:none}
+ .town #summary{margin-block:10px}
+ .town #cover{max-width:8cm;margin-top:10px}
+ .town main section{padding-block:12px}
+ .town main .opening{padding-top:18px}
+ .town h1{font-size:38pt}
+ .town #choices h3{font-size:13pt}
+ .town #choices>div+div{padding-top:10px;margin-top:10px}
+ .town .analysis p+p,.town #choices p+p{margin-top:8px}
+ .town footer{padding-block:10px;flex-direction:row;align-items:center}
+ .town #next-project strong{font-size:14pt}
+ .town .analysis,.town .reflection,.town .opening{break-inside:avoid;grid-template-columns:1fr 1.2fr;gap:20px}
+ .town h2{break-after:avoid;font-size:20pt}
+ .town main p,.town .mission{font-size:10.5pt;line-height:1.35}
+ .town .mission strong{font-size:13pt}
+ .town .mission{padding-block:5px}
+ .town #progression{break-inside:avoid}
+}

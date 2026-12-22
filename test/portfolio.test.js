@@ -124,6 +124,23 @@ test('Main navigation includes each portfolio section and the résumé', () => {
   assert.match(nav, /Résumé/)
 })
 
+test('The web résumé and About download share the original PDF', () => {
+  const resume = readFileSync('resume.html', 'utf8')
+  assert.match(html, /class="out resume" href="\.\/resume\.html"/)
+  const pdf = 'assets/Resume/Saad_Ahmed_Game_Designer.pdf'
+  for (const page of [html, resume]) {
+    assert.ok(page.includes('href="./' + pdf + '" download="Saad_Ahmed_Game_Designer.pdf"'))
+  }
+  assert.equal(readFileSync(pdf).subarray(0, 5).toString(), '%PDF-')
+  for (const project of projects) {
+    assert.ok(resume.includes('data-project="' + project.slug + '"'))
+    assert.ok(resume.includes('href="./project.html?project=' + project.slug + '"'))
+  }
+  for (const [, id] of resume.matchAll(/<a [^>]*href="#([^"]+)"/g)) {
+    assert.ok(resume.includes('id="' + id + '"'))
+  }
+})
+
 test('Both pages load the shared mascot and all hero doodles have SVG exports', () => {
   for (const page of [html,readFileSync('project.html','utf8')]) {
     assert.ok(page.includes('src="/assets/icons/mark.svg"'))

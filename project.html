@@ -63,6 +63,44 @@
     </div>
     <video id="player" controls playsinline preload="metadata"></video>
   </dialog>
+  <template id="rescue-diagrams">
+    <div class="rescue-diagrams">
+      <p>Rescue diagrams · Illustrative distances</p>
+      <figure>
+        <figcaption>Shot: small correction</figcaption>
+        <svg viewBox="0 0 340 148" role="img" aria-label="The ship fires from a distance. A short push moves the planet out of the enemy’s line of fire.">
+          <path class="danger" d="M192 36V139"/>
+          <text x="192" y="22">Danger ↓</text>
+          <path d="M20 66L58 82 20 98 28 82Z" fill="currentColor"/>
+          <text x="38" y="124">Ship</text>
+          <path d="M70 82H160" stroke="currentColor" stroke-width="3" stroke-dasharray="10 9"/>
+          <circle cx="192" cy="82" r="20" fill="currentColor"/>
+          <text x="192" y="88" fill="white">7</text>
+          <text x="148" y="124">Planet</text>
+          <path class="push" d="M220 82H245M236 74L245 82 236 90"/>
+          <circle class="destination" cx="273" cy="82" r="20"/>
+        </svg>
+      </figure>
+      <figure>
+        <figcaption>Dash: stronger push + nearby stun</figcaption>
+        <svg viewBox="0 0 340 148" role="img" aria-label="The ship makes contact with the planet. A shockwave stuns nearby enemies as the planet travels farther out of danger.">
+          <path class="danger" d="M122 36V139"/>
+          <text x="122" y="22">Danger ↓</text>
+          <circle class="shockwave" cx="122" cy="82" r="42"/>
+          <path d="M64 66L102 82 64 98 72 82Z" fill="currentColor"/>
+          <path d="M24 76H54M15 86H58" stroke="currentColor" stroke-width="3"/>
+          <text x="54" y="124">Ship</text>
+          <circle cx="122" cy="82" r="20" fill="currentColor"/>
+          <text x="122" y="88" fill="white">7</text>
+          <text x="210" y="48">Stun radius</text>
+          <path d="M174 45L153 54" stroke="currentColor"/>
+          <path class="push" d="M149 82H267M258 74L267 82 258 90"/>
+          <circle class="destination" cx="295" cy="82" r="20"/>
+          <text x="295" y="124">Planet</text>
+        </svg>
+      </figure>
+    </div>
+  </template>
   <script type="module" src="/src/project.js"></script>
 </body>
 </html>

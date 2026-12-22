@@ -229,6 +229,9 @@ small{font-size:15px;color:#595955}
 #about p,article p{line-height:1.55;font-size:clamp(18px,1.6vw,29px);letter-spacing:-.024em;margin:1.3em 0;max-width:46ch}
 #about .bio p{font-size:clamp(18px,1.35vw,22px);margin:1em 0;max-width:60ch;text-wrap:pretty}
 #about .out{font-size:clamp(20px,2.6vw,48px);letter-spacing:-.05em}
+.bio-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.bio-links [download] svg{transform:rotate(90deg)}
+.bio-links [download]:hover svg{translate:0 2px}
 footer .out:hover,#about .out:hover,.resume:hover{color:#bc3600}
 /* Experience and education */
 #experience-title span{color:var(--accent)}
