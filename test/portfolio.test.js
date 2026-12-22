@@ -47,6 +47,26 @@ test('Featured case studies have distinct routes and local video assets', () => 
   }
 })
 
+test('Design breakdowns pair gameplay cues with project-specific level or mission data', () => {
+  for (const p of projects) {
+    assert.ok(p.focus && p.context && p.challenge && p.decision && p.next)
+    assert.ok(Number.isFinite(p.moment) && p.moment >= 0)
+    if (p.chapters) {
+      assert.equal(p.chapters.length, p.missions.length)
+      p.chapters.forEach(([time, title], i) => {
+        assert.ok(title && p.missions[i])
+        assert.ok(time >= 0 && (!i || time > p.chapters[i-1][0]))
+      })
+    } else {
+      assert.equal(p.scale.length, 2)
+      assert.ok(p.sequence.length > 0)
+      for (const [label, count] of p.sequence) {
+        assert.ok(label && Number.isInteger(count) && count > 0)
+      }
+    }
+  }
+})
+
 test('About includes the portrait, pass controls and invitation', () => {
   assert.ok(existsSync('assets/profile/Profile_Pic.jpeg'))
   assert.match(html, /class="pass"[^>]*aria-pressed="false"/)

@@ -11,45 +11,58 @@
 </head>
 <body class="case">
   <header class="wrap">
-    <a href="./index.html" class="brand"><img src="/assets/icons/mark.svg" alt="">Saad Ahmed</a>
-    <a href="./index.html#work" class="back">← Selected work</a>
+    <a class="brand" href="./index.html"><img src="/assets/icons/mark.svg" alt="">Saad Ahmed</a>
+    <a class="back" href="./index.html#work">← Selected work</a>
   </header>
   <main class="wrap">
-    <section class="case-intro">
-      <div>
-        <div class="category"><span id="number"></span> <span id="kind"></span></div>
-        <h1></h1>
-        <p id="summary"></p>
-        <div class="case-actions">
-          <a class="pill" href="#player"><span id="watch-label"></span> <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg></a>
+    <section class="opening" aria-labelledby="title">
+      <div class="context"><span id="kind"></span><span id="context"></span></div>
+      <h1 id="title"><span id="last-word"><svg aria-hidden="true" viewBox="0 0 260 22" preserveAspectRatio="none"><path d="M4 16Q103 -2 255 11Q143 6 43 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span></h1>
+      <div class="spread">
+        <button class="cover" aria-haspopup="dialog">
+          <img id="cover" alt="">
+          <span class="watch"><span class="play-icon" aria-hidden="true"></span><span>Watch gameplay</span></span>
+        </button>
+        <div class="overview">
+          <p id="summary"></p>
+          <h2 id="focus"></h2>
+          <p id="role"></p>
           <a id="play" target="_blank" rel="noopener" hidden></a>
         </div>
       </div>
-      <figure>
-        <img id="cover" alt="">
-        <figcaption></figcaption>
-      </figure>
     </section>
-    <section class="notes">
-      <h2>My role</h2>
-      <p id="role"></p>
+    <section class="spread analysis" aria-labelledby="challenge">
+      <div>
+        <h2 id="challenge"></h2>
+        <p id="scenario"></p>
+        <button id="moment" class="cue" aria-haspopup="dialog"></button>
+      </div>
+      <div id="choices"></div>
     </section>
-    <section id="demo">
-      <div class="category"></div>
-      <h2 id="challenge"></h2>
-      <p id="scenario"></p>
-      <figure>
-        <video id="player" controls playsinline preload="metadata" aria-describedby="clip"></video>
-        <figcaption id="clip"></figcaption>
-      </figure>
-      <ol></ol>
+    <section class="spread analysis" aria-labelledby="decisionTitle">
+      <div>
+        <h2 id="decisionTitle"></h2>
+        <p id="decision"></p>
+        <p id="note" hidden></p>
+      </div>
+      <div id="progression"></div>
     </section>
-    <section class="notes">
-      <h2 id="decision-title"></h2><p id="decision"></p>
-      <h2 id="next-title"></h2><p id="next"></p>
+    <section class="spread reflection">
+      <h2 id="nextTitle"></h2>
+      <p id="next"></p>
     </section>
   </main>
-  <footer class="wrap"><a class="back" href="./index.html#work">← Selected work</a><a id="next-project"></a></footer>
+  <footer class="wrap">
+    <a class="back" href="./index.html#work">← Selected work</a>
+    <a id="next-project"><span>Next project</span><strong></strong></a>
+  </footer>
+  <dialog aria-labelledby="player-name">
+    <div class="player-bar">
+      <span id="player-name"></span>
+      <button aria-label="Close gameplay" autofocus>×</button>
+    </div>
+    <video id="player" controls playsinline preload="metadata"></video>
+  </dialog>
   <script type="module" src="/src/project.js"></script>
 </body>
 </html>
