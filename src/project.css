@@ -63,7 +63,7 @@
 #next-project span{color:var(--muted);font-size:15px}
 #next-project strong{display:block;margin-top:8px;font-size:clamp(24px,2.5vw,40px);font-weight:600;letter-spacing:-.04em}
 .case dialog{width:min(94vw,1140px,142svh);max-width:96vw;max-height:96svh;background:#171715;color:#fff;border-radius:12px}
-.case dialog.portrait{width:min(94vw,47svh)}
+.case dialog.portrait{width:min(94vw,max(300px,47svh))}
 .case video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96svh - 56px);object-fit:contain;background:#111}
 .portrait video{aspect-ratio:9/16}
 .player-bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;gap:8px;font-size:15px}
@@ -202,10 +202,10 @@
 .town .cover{margin-top:24px;width:max-content;border-radius:32px}
 .town .watch{position:static;background:var(--ink);color:white;box-shadow:none}
 .town .cover:is(:hover,:focus-visible) .watch{color:var(--ink)}
-.town #cover{width:100%;margin-top:24px;border-radius:10px}
+.town #cover{width:100%;height:auto;margin-top:24px;border-radius:10px}
 .town #moment,.town .town-moment,.town .toy{font-size:16px;line-height:1.45;font-weight:500;gap:12px}
 .town #moment,.town .town-moment{display:grid;grid-template-columns:auto 1fr;margin:0}
-.town .town-moment video{grid-column:1/-1;border-radius:12px;max-height:none;pointer-events:none}
+.town .town-moment img{grid-column:1/-1;width:100%;height:auto;border-radius:12px;pointer-events:none}
 .town .toy{margin-top:18px}
 .town .analysis[aria-labelledby="decisionTitle"]{align-items:center}
 .town .chapters{align-items:center}
@@ -215,7 +215,7 @@
  .town .context{flex-direction:column;align-items:start;margin:10px 0 28px}
  .town .analysis p{margin-top:14px}
  .town #moment,.town .town-moment,.town .toy{font-size:15px;gap:10px}
- .town .town-moment video{border-radius:8px}
+ .town .town-moment img{border-radius:8px}
  .town #cover{max-width:400px}
 }
 @media print{

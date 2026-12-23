@@ -23,10 +23,10 @@ export function mountArchive(root, items, media) {
     row.className = 'project'
     row.innerHTML = `
       <span class="file-number" aria-hidden="true">${number(index+1)}</span>
-      <span class="shot"><img loading="lazy" alt=""></span>
+      <span class="shot"><img loading="lazy" decoding="async" alt=""></span>
       <strong></strong><small></small>
       <svg aria-hidden="true"><use href="#arrow"/></svg>`
-    row.querySelector('img').src = media(item.image)
+    row.querySelector('img').src = media(item.image, 128)
     row.querySelector('strong').textContent = item.name
     row.querySelector('small').textContent = item.kind
     row.setAttribute('aria-haspopup', 'dialog')
@@ -54,10 +54,15 @@ export function mountArchive(root, items, media) {
     active = index
     rows[index].classList.add('selected')
     const item = items[index]
-    const photo = rows[index].querySelector('img').cloneNode()
-    photo.loading = 'eager'
+    const photo = new Image()
+    photo.loading = 'lazy'
+    photo.decoding = 'async'
+    photo.src = media(item.image)
     photo.alt = item.alt
-    preview.querySelector('.print-image').replaceChildren(photo)
+    // Show the already downloaded folder thumbnail while the larger preview decodes.
+    const frame = preview.querySelector('.print-image')
+    frame.style.backgroundImage = 'url("' + rows[index].querySelector('img').src + '")'
+    frame.replaceChildren(photo)
     preview.querySelector('strong').textContent = item.name
     preview.querySelector('small').textContent = item.brief
     preview.setAttribute('aria-label', 'View ' + item.name)

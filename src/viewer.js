@@ -1,6 +1,6 @@
-import { framePortraits } from './media.js'
+import { framePortraits, setImage } from './media.js'
 
-export function mountViewer(root, projects, media) {
+export function mountViewer(root, projects) {
   const template = root.querySelector('template')
   const status = root.querySelector('.work-status')
   const number = n => String(n).padStart(2, '0')
@@ -16,7 +16,9 @@ export function mountViewer(root, projects, media) {
     const screen = card.querySelector('.screen')
     const inspect = card.querySelector('.inspect')
     const image = screen.querySelector('img')
-    image.src = media(project.image)
+    setImage(image, project.image, project.sideImages
+      ? '(max-width:620px) 22vw, (max-width:850px) 16vw, min(11vw, 190px)'
+      : '(max-width:620px) 66vw, (max-width:850px) 48vw, min(34vw, 590px)')
     image.alt = project.alt
     framePortraits(image, project)
     card.querySelector('.card-brief').textContent = project.brief || project.summary
@@ -90,5 +92,14 @@ export function mountViewer(root, projects, media) {
     event.preventDefault()
     select(current + (event.key === 'ArrowRight' ? 1 : -1))
   })
+  // A clipped side thumbnail can sit outside the lazy-loading area until a swipe.
+  if ('IntersectionObserver' in window) {
+    const ready = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      root.querySelectorAll('.screen img').forEach(image => { image.loading = 'eager' })
+      ready.disconnect()
+    }, {rootMargin: '240px'})
+    ready.observe(root)
+  }
   select(Math.max(0, projects.findIndex(item => item.slug === requested || item.previousSlug === requested)))
 }

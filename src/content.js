@@ -1,7 +1,7 @@
 export const projects = [
   {
     mark: 'planet',
-    video: 'videos/SaveLuckNumber_Clip',
+    video: 'videos/lucky-number',
     gameplay: true,
     slug: "save-your-lucky-number",
     title: 'Save Your Lucky Number',
@@ -36,7 +36,6 @@ export const projects = [
     next: 'I’d show half of first-time players a short rescue demo and let the other half start immediately. I’d compare the share of each group that dashes into the planet to save it without a prompt on their first run.',
     rescue: {
       gameplayStart: 4,
-      gameplayStart: 4,
       ownership: 'I designed the rescue loop, paced the arena and tuned the gameplay.',
       capture: 'Gameplay still · Planet 7 in the sniper’s sights.',
       arena: 'screenshots/lucky-warning.webp',
@@ -56,7 +55,7 @@ export const projects = [
     video: 'videos/find-the-difference',
     portrait: true,
     sideImages: ['screenshots/difference-living-room.webp', 'videos/find-the-difference.webp'],
-    image: 'screenshots/Screenshot 2026-12-22 181417.png',
+    image: 'screenshots/difference-menu.webp',
     alt: 'Find the Difference title and green Play button above a sunlit garden path.',
     caption: 'Game captures',
     brief: 'I hid 28 differences across five levels and gave even tiny clues generous tap areas.',
@@ -95,7 +94,7 @@ export const projects = [
     slug: 'life-skills-adventure',
     previousSlug: 'little-town-learning',
     title: 'Life Skills Adventure',
-    image: 'screenshots/Life Skill Adventure Game.png',
+    image: 'screenshots/town-menu.webp',
     alt: 'Pip waves beside the Play and Settings buttons on the Life Skills Adventure home screen.',
     caption: 'Home screen',
     video: 'videos/life-skills-adventure',
@@ -109,6 +108,8 @@ export const projects = [
     role: 'I helped design four missions where children practice basic life skills. I matched each skill to an action the child could take, from counting apples into a basket to deciding whether to return a lost toy.',
     town: {
       subtitle: 'Little Town Learning',
+      groceryImage: 'screenshots/town-grocery.webp',
+      busImage: 'screenshots/town-bus.webp',
       credit: 'A friend and I tested the controls and instructions at all four stops.',
       busMoment: 177,
       busClip: 'Watch the player skip the queue, get feedback and retry.',

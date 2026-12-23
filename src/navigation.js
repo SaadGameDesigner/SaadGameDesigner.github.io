@@ -5,7 +5,7 @@ export function mountNavigation(header) {
   const contact = header.querySelector('.contact')
   const sections = [...links.filter(link => link.hash), contact].map(link => ({
     link, section: document.querySelector(link.hash)
-  }))
+  })).reverse()
   const compact = matchMedia('(max-width: 880px)')
   let current, hover, focused
 
@@ -20,7 +20,7 @@ export function mountNavigation(header) {
 
   function trackSection() {
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-    const active = bottom ? contact : sections.findLast(({section}) =>
+    const active = bottom ? contact : sections.find(({section}) =>
       section.getBoundingClientRect().top <= header.offsetHeight + innerHeight * .22
     )?.link
     header.classList.toggle('scrolled', window.scrollY > 12)

@@ -1,4 +1,4 @@
-import { media, framePortraits } from './media.js'
+import { framePortraits, mountGameplay, setImage } from './media.js'
 import '@fontsource-variable/dm-sans'
 import { projects } from './content.js'
 
@@ -12,32 +12,13 @@ const make = (tag, text) => {
 }
 
 function setupPlayer(project) {
-  const dialog = $('dialog')
-  const video = $('#player')
-  const label = project.title + ' gameplay'
-  $('#player-name').textContent = label
-  video.setAttribute('aria-label', label)
-  video.poster = media(project.video + '.webp')
-  video.src = media(project.video + '.mp4')
-  dialog.classList.toggle('portrait', !!project.portrait)
-  const play = seconds => {
-    dialog.showModal()
-    video.currentTime = seconds
-    video.play().catch(() => { video.controls = true })
-  }
-  dialog.querySelector('button').onclick = () => dialog.close()
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close()
-  }
-  dialog.onclose = () => video.pause()
+  const play = mountGameplay($('dialog'))
   $('.cover').classList.toggle('watch-right', project.watchPosition === 'right')
-  const start = project.town ? project.chapters[0][0] : project.puzzle?.gameplayStart ?? project.rescue?.gameplayStart ?? 0
-  $('.cover').onclick = () => play(start)
+  $('.cover').onclick = () => play(project)
 
   function cue(button, seconds) {
-    button.dataset.time = seconds
     button.setAttribute('aria-haspopup', 'dialog')
-    button.onclick = () => play(seconds)
+    button.onclick = () => play(project, seconds)
     const time = make('span', Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'))
     time.className = 'time'
     button.append(time)
@@ -80,7 +61,8 @@ function showRescueStudy(project) {
   const arena = make('figure')
   arena.className = 'arena'
   const warning = make('img')
-  warning.src = media(study.arena)
+  warning.loading = 'lazy'
+  setImage(warning, study.arena, '(max-width:800px) min(90vw, 640px), min(46vw, 620px)')
   warning.alt = study.arenaAlt
   const annotation = make('span', 'Spawn warning')
   annotation.setAttribute('aria-hidden', 'true')
@@ -133,19 +115,13 @@ function showPuzzleStudy(project) {
   }
 }
 
-// Use the existing recording for both the paused preview and the dialog.
-function showTownMoment(button) {
-  const preview = make('video')
-  preview.muted = true
-  preview.playsInline = true
-  preview.preload = 'metadata'
-  preview.setAttribute('aria-hidden', 'true')
-  preview.hidden = true
-  preview.addEventListener('loadedmetadata', () => {
-    preview.currentTime = Number(button.dataset.time)
-  }, { once: true })
-  preview.addEventListener('seeked', () => { preview.hidden = false }, { once: true })
-  preview.src = $('#player').src
+// Frames from the linked moments keep the recording off the network until play.
+function showTownMoment(button, file, primary = false) {
+  const preview = make('img')
+  preview.alt = ''
+  if (primary) preview.fetchPriority = 'high'
+  else preview.loading = 'lazy'
+  setImage(preview, file, '(max-width:800px) min(90vw, 640px), min(47vw, 650px)')
   button.classList.add('town-moment')
   button.prepend(preview)
 }
@@ -164,7 +140,7 @@ function showTownStudy(project, cue) {
   const screen = $('#cover')
   overview.append($('.cover'))
   const groceryMoment = $('#moment')
-  showTownMoment(groceryMoment)
+  showTownMoment(groceryMoment, study.groceryImage, true)
   $('.opening .spread').append(groceryMoment)
 
   for (const [title, body] of project.steps) {
@@ -178,7 +154,7 @@ function showTownStudy(project, cue) {
   queue.className = 'cue'
   cue(queue, study.busMoment)
   queue.append(make('span', study.busClip))
-  showTownMoment(queue)
+  showTownMoment(queue, study.busImage)
   const toy = make('button')
   toy.className = 'cue toy'
   cue(toy, study.lostMoment)
@@ -237,7 +213,6 @@ function showProgression(project, cue) {
 
 if (index < 0) {
   $('main').replaceChildren(make('h1', 'Project not found'))
-  $('footer').hidden = true
 } else {
   const project = projects[index]
   document.title = project.title + ' — Saad Ahmed'
@@ -252,7 +227,11 @@ if (index < 0) {
     $('#note').hidden = false
   }
   const cover = $('#cover')
-  cover.src = media(project.detailImage || project.image)
+  if (project.town) cover.loading = 'lazy'
+  else cover.fetchPriority = 'high'
+  const coverSize = project.sideImages ? 'min(30vw, 266px)'
+    : project.town ? '(max-width:800px) min(90vw, 400px), min(37vw, 506px)' : 'min(90vw, 960px)'
+  setImage(cover, project.detailImage || project.image, coverSize)
   cover.alt = project.detailAlt || project.alt
   framePortraits(cover, project)
   if (project.action) {
@@ -282,4 +261,7 @@ if (index < 0) {
   const next = projects[(index + 1) % projects.length]
   $('#next-project').href = './project.html?project=' + next.slug
   $('#next-project strong').textContent = next.title + ' →'
+  $('footer').hidden = false
 }
+// Reveal the populated layout in a single paint, without the empty template jumping.
+$('main').hidden = false

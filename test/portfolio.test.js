@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { projects, archive } from '../src/content.js'
+import { variants, previewPath } from '../src/previews.js'
 
 const html = readFileSync('index.html','utf8')
 test('Project names are distinct and screenshots are available', () => {
@@ -27,7 +28,7 @@ test('Introduction, doodles and custom cursors are present', () => {
   assert.ok(html.includes("Hi, I'm ") && html.includes('Game Designer</span>'))
   for (const icon of ['gear','sword','pad','check','cross']) assert.ok(html.includes('class="'+icon+'"'))
   const css = readFileSync('src/styles.css','utf8')
-  for(const file of ['pointer.svg','action.svg','grab.svg','grabbing.svg']){
+  for(const file of ['pointer.svg','action.svg','link.svg','grab.svg','grabbing.svg']){
     assert.ok(existsSync('assets/cursors/'+file))
     assert.ok(css.includes('/assets/cursors/'+file))
   }
@@ -43,7 +44,43 @@ test('Featured case studies have distinct routes and local video assets', () => 
       for (const image of p.sideImages) assert.ok(existsSync('assets/'+image), image)
     }
     assert.ok(existsSync('assets/'+p.video+'.webp'))
-    assert.equal(readFileSync('assets/'+p.video+'.mp4').toString('ascii',4,8),'ftyp')
+    const video = readFileSync('assets/' + p.video + '.mp4')
+    assert.equal(video.toString('ascii', 4, 8), 'ftyp')
+    const metadata = video.indexOf('moov')
+    assert.ok(metadata > 0 && metadata < video.indexOf('mdat'), p.video + ' requires MP4 fast start')
+  }
+})
+
+test('Cards, archive rows and gameplay stills have smaller WebP previews', () => {
+  function checkPreview(file, width) {
+    const path = 'assets/' + previewPath(file, width)
+    const preview = readFileSync(path)
+    assert.equal(preview.toString('ascii', 8, 12), 'WEBP', path)
+    assert.ok(preview.length < statSync('assets/' + file).size, path)
+  }
+  for (const project of projects) {
+    assert.ok(variants[project.image], project.image)
+    if (project.town) {
+      assert.ok(variants[project.town.groceryImage])
+      assert.ok(variants[project.town.busImage])
+    }
+  }
+  for (const [file, [width, height, ...sizes]] of Object.entries(variants)) {
+    assert.ok(width > 0 && height > 0 && sizes.length, file)
+    for (const size of sizes) {
+      assert.ok(size > 0 && size < width, file)
+      checkPreview(file, size)
+    }
+  }
+  for (const { image } of archive) checkPreview(image, 128)
+})
+
+test('Gameplay players start without a recording or a preload request', () => {
+  for (const file of ['project.html', 'resume.html']) {
+    const players = readFileSync(file, 'utf8').match(/<video\b[^>]*>[\s\S]*?<\/video>/g)
+    assert.equal(players?.length, 1, file)
+    assert.match(players[0], /preload="none"/)
+    assert.doesNotMatch(players[0], /\bsrc=|<source\b/)
   }
 })
 
@@ -75,15 +112,27 @@ test('About includes the portrait, pass controls and invitation', () => {
   assert.match(html, /src="\/assets\/profile\/Profile_Pic\.jpeg"/)
 })
 
-test('Contact keeps a direct email link and a matching envelope invitation', () => {
+test('Contact, the envelope and the footer icon use the same email address', () => {
   const footer = html.match(/<footer[^]*?<\/footer>/)[0]
   const links = [...footer.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1])
-  assert.equal(links.length, 2)
-  assert.equal(links[0], links[1])
+  assert.equal(links.length, 3)
+  assert.ok(links.every(email => email === links[0]))
   assert.ok(footer.includes('>' + links[0] + '</a>'))
   assert.match(footer, /aria-label="Copy email address"/)
   assert.match(footer, /aria-expanded="false" aria-controls="letter"/)
   assert.match(footer, /id="letter" tabindex="-1" aria-hidden="true"/)
+})
+
+test('Footer includes named profile and email icons alongside Back to top', () => {
+  const base = html.match(/<div class="base">[^]*?<\/footer>/)[0]
+  const icons = base.match(/<nav class="socials"[^]*?<\/nav>/)[0]
+  const links = [...icons.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"[^>]*>\s*<svg aria-hidden="true"/g)]
+  assert.deepEqual(links.map(([, href, label]) => [href, label]), [
+    ['https://github.com/SaadGameDesigner', 'GitHub'],
+    ['https://www.linkedin.com/in/saad-ahmed-profile', 'LinkedIn'],
+    ['mailto:saad22oct2006@gmail.com', 'Email Saad Ahmed']
+  ])
+  assert.match(base, /href="#home">Back to top/)
 })
 
 test('Game design experience and education appear between About and Contact', () => {
