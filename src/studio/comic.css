@@ -1,0 +1,275 @@
+@font-face{font-family:Bang;src:url('/node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Headline;src:url('/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+:root:where([data-mode=comic]){--paper:#fffaf1;--ink:#0c1225;--fire:#ec1435;--edge:max(6.5vw,calc((100vw - 1540px)/2));--nav:clamp(74px,11vh,108px);--line:#1e1d1729;font:16px DM,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%;cursor:url('/assets/studio/cursors/pointer.svg') 3 3,auto}
+:where([data-mode=comic]) button,:where([data-mode=comic]) a{color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:none;cursor:url('/assets/studio/cursors/action.svg') 13 3,pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where([data-mode=comic]) a:not([href^="#"]){cursor:url('/assets/studio/cursors/link.svg') 17 17,pointer}
+:where([data-mode=comic]) :focus-visible{outline:3px solid #1354d8;outline-offset:6px}
+:where([data-mode=comic]) .copy>p,:where([data-mode=comic]) #summary{font-size:clamp(18px,1.5vw,26px);letter-spacing:-.023em;line-height:1.52;max-width:23em;color:#27293a;margin-top:clamp(20px,1.8vw,36px)}
+:where([data-mode=comic]) .plain:hover,:where([data-mode=comic]) .social a:hover,:where([data-mode=comic]) .sound:hover,:where([data-mode=comic]) .scroll:hover{color:#b41029}
+:where([data-mode=comic]) #scene.hover{cursor:url('/assets/studio/cursors/grab.svg') 17 17,grab}
+:where([data-mode=comic]) #scene.spinning{cursor:url('/assets/studio/cursors/grabbing.svg') 17 17,grabbing}
+:where([data-mode=comic]) #games button[aria-current] .num,:where([data-mode=comic]) #games button[aria-current] svg{color:#b41029}
+:where([data-mode=comic]) dialog b{font-size:14px;color:#aa1327}
+:where([data-mode=comic]) .playing #scene{touch-action:none;cursor:url('/assets/studio/cursors/action.svg') 13 3,pointer}
+:where([data-mode=comic]) .still img{width:100%;height:100%;object-fit:contain;animation:float 4s ease-in-out infinite;cursor:url('/assets/studio/cursors/action.svg') 13 3,pointer}
+:where([data-mode=comic]) #scene.action:not(.spinning){cursor:url('/assets/studio/cursors/action.svg') 13 3,pointer}
+
+/* Newsprint and the skyline are independent layers. The 3D canvas stays transparent. */
+:root:where([data-mode=comic]){--blue:#114dd7;--sun:#ffda45;--panel:min(54vw,calc(50vw + 70px))}
+:where([data-mode=comic]) .panels{position:fixed;inset:0;pointer-events:none}
+:where([data-mode=comic]) .panels::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#12132b38 1.18px,transparent 1.5px) 0 0/7px 7px;mask-image:radial-gradient(ellipse 36% 45% at -6% 5%,black,transparent),radial-gradient(ellipse 38% 34% at 35% 106%,black,transparent)}
+:where([data-mode=comic]) .ink-panel{position:absolute;right:0;top:var(--nav);bottom:0;width:var(--panel);background:var(--ink);clip-path:polygon(25.4% 0,100% 0,100% 100%,0 100%)}
+:where([data-mode=comic]) .ink-panel::before,:where([data-mode=comic]) .ink-panel::after{content:"";position:absolute;inset:0;background:var(--fire);clip-path:polygon(26.2% 0,100% 0,100% 100%,.8% 100%)}
+:where([data-mode=comic]) .ink-panel::after{background:#1349be url('/assets/studio/skyline.svg') center/100% 100% no-repeat;clip-path:polygon(27.5% 0,100% 0,100% 100%,2.1% 100%)}
+:where([data-mode=comic]) .mobile-panel{display:none}
+:where([data-mode=comic]) header{border-bottom:3px solid var(--ink);background:var(--paper)}
+:where([data-mode=comic]) .brand{font:400 clamp(27px,2.25vw,38px)/1 Bang,sans-serif;letter-spacing:.014em;gap:.35em;white-space:nowrap}
+:where([data-mode=comic]) .brand img{width:1.53em}
+:where([data-mode=comic]) nav a,:where([data-mode=comic]) .contact{font-weight:760;letter-spacing:-.018em}
+:where([data-mode=comic]) nav a::after{bottom:5px;height:5px;border-radius:0;clip-path:polygon(1% 44%,100% 0,93% 86%,0 100%)}
+:where([data-mode=comic]) .contact{background:var(--ink);color:white;border:2px solid var(--ink);border-radius:2px;padding:.62em 1.1em;gap:.7em;transform:skew(-6deg);box-shadow:3px 3px var(--fire)}
+:where([data-mode=comic]) .contact svg{padding:0;width:1.22em;height:1.22em;stroke-width:2.3;color:white;background:transparent}
+:where([data-mode=comic]) .contact:hover{background:var(--fire);box-shadow:3px 3px var(--ink)}
+:where([data-mode=comic]) .copy{width:48.5%}
+:where([data-mode=comic]) .intro,:where([data-mode=comic]) .eyebrow{margin:0 0 clamp(19px,2vw,36px);position:relative;background:var(--sun);border:2px solid var(--ink);padding:.26em .78em;box-shadow:3px 3px 0 var(--ink);width:fit-content;transform:rotate(-3deg) skew(-5deg);font:400 clamp(20px,1.66vw,32px)/1.13 Bang,sans-serif;letter-spacing:.046em}
+:where([data-mode=comic]) .intro{font-size:clamp(24px,2vw,38px)}
+:where([data-mode=comic]) .intro::after{content:"";height:91%;aspect-ratio:1;position:absolute;left:105%;top:-16%;background:var(--fire);clip-path:polygon(5% 56%,44% 4%,54% 9%,14% 61%,89% 31%,94% 43%,17% 70%,85% 83%,83% 94%,9% 76%)}
+:where([data-mode=comic]) h1,:where([data-mode=comic]) h2,:where([data-mode=comic]) .modalbar h3{font:400 clamp(60px,min(6.2vw,11.7svh),111px)/.99 Bang,Impact,sans-serif;letter-spacing:.015em}
+:where([data-mode=comic]) h1{font-size:clamp(85px,min(10.85vw,17svh),192px);line-height:.86;transform:rotate(-4deg);transform-origin:10% 100%;margin:.31em 0 0 -.05em;letter-spacing:.008em}
+:where([data-mode=comic]) h1>span,:where([data-mode=comic]) h1 strong{display:block;width:fit-content;font-weight:400}
+:where([data-mode=comic]) h1>span{color:var(--ink);text-shadow:.025em .025em var(--paper),.052em .052em var(--blue)}
+:where([data-mode=comic]) h1 strong{margin-top:.055em;color:var(--fire);-webkit-text-stroke:.049em var(--ink);paint-order:stroke fill;text-shadow:.044em .054em var(--ink)}
+:where([data-mode=comic]) h1 strong span{color:var(--fire)}
+:where([data-mode=comic]) #home .copy>p{margin-top:clamp(24px,3.4vh,47px);max-width:22.8em;font-weight:510}
+:where([data-mode=comic]) .copy>p,:where([data-mode=comic]) #summary{max-width:22em;line-height:1.46;letter-spacing:-.017em}
+:where([data-mode=comic]) #about .copy>p{max-width:25em}
+:where([data-mode=comic]) .actions{gap:clamp(18px,2vw,42px)}
+:where([data-mode=comic]) .key,:where([data-mode=comic]) .round,:where([data-mode=comic]) .plain{font-weight:800}
+:where([data-mode=comic]) .key{background:var(--fire);color:white;border:2.4px solid var(--ink);box-shadow:4px 5px var(--ink);border-radius:3px;transform:skew(-6deg);height:3.15em}
+:where([data-mode=comic]) .key:hover{transform:skew(-6deg) translate(-2px,-3px);background:#ce1031;box-shadow:6px 8px var(--ink)}
+:where([data-mode=comic]) .key:active,:where([data-mode=comic]) .key.held{transform:skew(-6deg) translate(4px,5px);box-shadow:none}
+:where([data-mode=comic]) .key svg{stroke-width:2.5}
+:where([data-mode=comic]) .plain svg{width:1.65em;height:1.46em;stroke-width:2}
+:where([data-mode=comic]) .eyebrow{gap:.5em;transform:rotate(-2deg) skew(-4deg);margin-bottom:1.35em}
+:where([data-mode=comic]) .eyebrow span{display:none}
+:where([data-mode=comic]) .eyebrow b{color:var(--ink);font-weight:700;margin-left:0;padding-left:.7em;border-left:2px solid}
+:where([data-mode=comic]) .copy .sub{color:#144299;font-weight:760;margin-top:.85em}
+:where([data-mode=comic]) .pager{margin-top:clamp(22px,3.6vh,50px)}
+:where([data-mode=comic]) .round,:where([data-mode=comic]) #hamburger{border:2px solid var(--ink);background:var(--paper);box-shadow:2px 2px 0 var(--ink)}
+:where([data-mode=comic]) .round:hover{transform:translateY(-2px)}
+:where([data-mode=comic]) #dots button::after{border-radius:0;transform:skew(-22deg);height:6px}
+:where([data-mode=comic]) .scroll,:where([data-mode=comic]) .sound{font-weight:700}
+:where([data-mode=comic]) .scroll span{border:2px solid var(--ink);background:var(--paper)}
+:where([data-mode=comic]) .scroll:hover span{border-color:var(--fire)}
+:where([data-mode=comic]) #games button{border-top:1.5px solid #0c122580;font-weight:730}
+:where([data-mode=comic]) #games button[aria-current]{color:#bb1227;background:linear-gradient(90deg,#fcd84f4d,transparent)}
+:where([data-mode=comic]) dialog{border:3px solid var(--ink);border-radius:4px;box-shadow:8px 8px var(--ink)}
+:where([data-mode=comic]) dialog::backdrop{background:#000623aa;backdrop-filter:blur(6px)}
+:where([data-mode=comic]) .modalbar h3{font-size:clamp(26px,3.2vw,56px);line-height:1.04}
+:where([data-mode=comic]) #scene{position:relative}
+:where([data-mode=comic]) #tip{color:white;left:16%;bottom:7.4%;font:400 clamp(20px,1.8vw,35px)/1 Bang,sans-serif;letter-spacing:.05em;text-shadow:2px 2px var(--ink),-1px -1px var(--ink);filter:drop-shadow(1px 1px 0 #0b152c)}
+:where([data-mode=comic]) #tip span{-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+:where([data-mode=comic]) #tip svg{stroke-width:3.5}
+:where([data-mode=comic]) .sound{background:var(--paper);color:var(--ink);justify-content:center;padding-inline:13px;border:2px solid var(--ink);height:40px;box-shadow:3px 3px var(--ink);border-radius:3px;bottom:3.7svh}
+:where([data-mode=comic]) #hud{gap:4px}
+:where([data-mode=comic]) #hud small{font-size:14px;font-weight:600;letter-spacing:0}
+:where([data-mode=comic]) .playing #stage{background:radial-gradient(ellipse at center,var(--paper) 30%,#fffaf100 100%),radial-gradient(circle,#15182d3d 1.1px,var(--paper) 1.58px) 0 0 / 7px 7px,var(--paper)}
+:where([data-mode=comic]) .playing .mobile-panel{display:none}
+:where([data-mode=comic]) #game-keys .key{min-width:8em}
+@media(min-width:901px) and (max-width:1100px){
+ :where([data-mode=comic]) .actions{gap:16px}
+ :where([data-mode=comic]) .key,:where([data-mode=comic]) .plain{font-size:15px}
+ :where([data-mode=comic]) .key{padding-inline:1.12em}
+ :where([data-mode=comic]) #about .key{padding-inline:1em;gap:8px}
+ :where([data-mode=comic]) #contact .key{font-size:14px}
+}
+@media(min-width:901px) and (max-height:660px){
+ :where([data-mode=comic]) main section{padding:calc(var(--nav) + 26px) 0 70px}
+ :where([data-mode=comic]) .intro,:where([data-mode=comic]) .eyebrow{font-size:19px}
+ :where([data-mode=comic]) h1{font-size:min(10.6vw,16vh)}
+ :where([data-mode=comic]) h2{font-size:clamp(45px,10.5vh,64px)}
+ :where([data-mode=comic]) #home .copy>p{font-size:17px;margin-top:20px}
+ :where([data-mode=comic]) .key,:where([data-mode=comic]) .plain{height:2.9em}
+}
+@media(max-width:900px){
+ :where([data-mode=comic]) .brand{font-size:24px}:where([data-mode=comic]) .contact{font-size:14px;padding:.55em .87em}
+ :where([data-mode=comic]) nav{border:2px solid var(--ink);border-radius:0;box-shadow:4px 5px var(--ink)}
+ :where([data-mode=comic]) .copy{width:100%}
+ :where([data-mode=comic]) .intro,:where([data-mode=comic]) .eyebrow{font-size:20px;margin-bottom:17px}
+ :where([data-mode=comic]) h1{font-size:clamp(65px,20vw,118px);line-height:.91;transform:rotate(-3deg);margin:.30em 0 0 .03em}
+ :where([data-mode=comic]) h1 strong{margin-top:.01em}
+ :where([data-mode=comic]) h2{font-size:clamp(47px,11.9vw,73px)}
+ :where([data-mode=comic]) #home .copy>p{margin-top:16px;max-width:26em;line-height:1.38}
+ :where([data-mode=comic]) #about .copy>p,:where([data-mode=comic]) #summary{max-width:31em}
+ :where([data-mode=comic]) .actions{gap:24px}
+ :where([data-mode=comic]) .key{height:3em}
+ :where([data-mode=comic]) #tip{bottom:7%;left:12%;font-size:21px}
+ :where([data-mode=comic]) .sound{padding:0;width:39px;box-shadow:2px 2px var(--ink)}
+ :where([data-mode=comic]) .scroll.top{font-size:14px;background:var(--paper);padding:5px 12px;border:2px solid var(--ink);z-index:3}
+ :where([data-mode=comic]) #hud small{font-size:13px}
+}
+@media(max-width:620px),(max-width:900px) and (min-height:551px),(max-width:900px) and (orientation:portrait){
+ :where([data-mode=comic]) .panels .ink-panel{display:none}
+ :where([data-mode=comic]) .mobile-panel{display:block;inset:0 -5vw 0;width:auto;clip-path:polygon(0 9%,100% 0,100% 100%,0 100%)}
+ :where([data-mode=comic]) .mobile-panel::before{clip-path:polygon(0 9.8%,100% .8%,100% 100%,0 100%)}
+ :where([data-mode=comic]) .mobile-panel::after{clip-path:polygon(0 11%,100% 2%,100% 100%,0 100%)}
+ :where([data-mode=comic]) main section{padding-top:calc(var(--nav) + 28px);padding-bottom:0;justify-content:space-between;overflow:visible}
+ :where([data-mode=comic]) #stage{left:5%;width:90%;overflow:visible}
+ :where([data-mode=comic]) .playing #stage{left:0;width:100%}
+ :where([data-mode=comic]) .slot{height:clamp(310px,90vw,545px);margin-top:18px}
+ :where([data-mode=comic]) .scroll.top{position:absolute;left:0;bottom:14px;padding:4px 8px}
+ :where([data-mode=comic]) .scroll.top span{height:22px;border:0}
+ :where([data-mode=comic]) #contact .slot{margin-bottom:0}
+ :where([data-mode=comic]) #contact #copied{top:120%}
+ :where([data-mode=comic]) #tip{bottom:8%;left:5%}
+ :where([data-mode=comic]) #stage{z-index:2}
+ :where([data-mode=comic]) body:not(.playing) #stage{pointer-events:none}
+ :where([data-mode=comic]) .scroll.top{position:relative;margin:-35px auto 10px 0;bottom:2px}
+ :where([data-mode=comic]) #contact .slot{margin-bottom:56px}
+}
+@media(max-width:520px){
+ :where([data-mode=comic]) .contact{font-size:12px;gap:5px}
+ :where([data-mode=comic]) .brand{font-size:clamp(18px,5.37vw,24px)}
+ :where([data-mode=comic]) #hamburger{border-width:1.7px;margin-left:12px;width:34px;height:34px}
+ :where([data-mode=comic]) .key{padding-inline:1.2em;gap:10px}
+ :where([data-mode=comic]) .actions{gap:18px;margin-top:18px}
+ :where([data-mode=comic]) .intro{font-size:19px}
+ :where([data-mode=comic]) #home .copy>p{font-size:16px}
+ :where([data-mode=comic]) .plain,:where([data-mode=comic]) .key{font-size:15px}
+ :where([data-mode=comic]) #mail{font-size:14px}
+ :where([data-mode=comic]) #about .key{font-size:14px;padding-inline:12px;gap:5px}
+ :where([data-mode=comic]) #about .actions{gap:14px}
+ :where([data-mode=comic]) #about .plain{font-size:14px}
+}
+@media(max-width:365px){
+ :where([data-mode=comic]) .contact{font-size:11px}
+ :where([data-mode=comic]) .key,:where([data-mode=comic]) .plain{font-size:14px;gap:7px}
+ :where([data-mode=comic]) .key{padding-inline:.93em}
+ :where([data-mode=comic]) #mail{font-size:13px}
+ :where([data-mode=comic]) #about .actions{gap:10px}
+ :where([data-mode=comic]) #about .plain,:where([data-mode=comic]) #about .key{font-size:13px}
+}
+@media(max-width:900px) and (max-height:550px) and (min-width:621px) and (orientation:landscape){
+ :where([data-mode=comic]) .copy{width:49%}
+ :where([data-mode=comic]) .intro,:where([data-mode=comic]) .eyebrow{font-size:16px;margin-bottom:10px}
+ :where([data-mode=comic]) h1{font-size:10vw}
+ :where([data-mode=comic]) h2{font-size:7vw}
+ :where([data-mode=comic]) .actions{gap:12px}
+ :where([data-mode=comic]) #home .copy>p{font-size:14px;margin-top:12px}
+ :where([data-mode=comic]) .key,:where([data-mode=comic]) .plain,:where([data-mode=comic]) #mail{font-size:13px}
+ :where([data-mode=comic]) .key{padding-inline:10px;gap:6px}
+ :where([data-mode=comic]) #tip{bottom:9%;left:15%;font-size:17px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :where([data-mode=comic]) #hud small{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :where([data-mode=comic]) .intro{animation:caption .5s cubic-bezier(.15,.87,.22,1.25) both}
+ :where([data-mode=comic]) #home h1 span:first-child{animation:title-in .45s .05s cubic-bezier(.15,.87,.22,1.25) both}
+ :where([data-mode=comic]) #home h1 strong{animation:title-in .45s .13s cubic-bezier(.15,.87,.22,1.25) both}
+ @keyframes caption{from{opacity:0;translate:-28px 5px}}
+ @keyframes title-in{from{opacity:0;transform:translateY(12px) scale(.94)}}
+}
+
+:where([data-mode=comic]) #tuning{position:absolute;top:50%;left:min(6.5vw,150px);width:min(21vw,282px);transform:translateY(-50%);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+:where([data-mode=comic]) .tune-title{font:400 clamp(28px,2.55vw,45px) Bang,sans-serif;transform:rotate(-3deg);letter-spacing:.02em}
+:where([data-mode=comic]) #tuning p{font-size:clamp(15px,1.18vw,20px);line-height:1.4;font-weight:520;margin-bottom:6px}
+:where([data-mode=comic]) #tuning button{display:flex;gap:.55em;align-items:center;font-size:14px;font-weight:740;line-height:1;min-height:40px}
+:where([data-mode=comic]) #assist{border:2px solid var(--ink);box-shadow:2px 2px var(--ink);padding:0 10px;background:var(--paper);color:var(--ink)}
+:where([data-mode=comic]) #assist[aria-pressed=true]{background:var(--sun)}
+:where([data-mode=comic]) #assist b{text-transform:uppercase;border-left:1px solid;padding-left:.55em;font-size:.85em}
+:where([data-mode=comic]) #retry svg{stroke-width:2.5}
+:where([data-mode=comic]) #retry:hover svg{transform:rotate(-45deg)}
+:where([data-mode=comic]) #tuning button:hover{color:#9e0c24}
+:where([data-mode=comic]) #game-keys .key{width:8em}
+:where([data-mode=comic]) #hud{top:2svh}
+:where([data-mode=comic]) #hud small{background:var(--paper);padding-inline:6px}
+@media(max-width:999px),(max-aspect-ratio:5/4){
+ :where([data-mode=comic]) #tuning{top:calc(2svh + 85px);left:0;justify-content:center;width:100%;transform:none;gap:24px}
+ :where([data-mode=comic]) #tuning button{min-height:36px;font-size:13px}
+ :where([data-mode=comic]) .tune-title,:where([data-mode=comic]) #tuning p{display:none}
+ :where([data-mode=comic]) #game-keys{bottom:7svh}
+}
+@media(max-height:600px){
+ :where([data-mode=comic]) #hud .hearts{display:none}
+ :where([data-mode=comic]) #tuning{top:63px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :where([data-mode=comic]) #hud small{display:none}
+ :where([data-mode=comic]) #tuning{left:2%;width:24%;flex-direction:column;top:33%;transform:translateY(-50%);gap:6px}
+ :where([data-mode=comic]) #tuning button{min-height:32px;font-size:12px}
+ :where([data-mode=comic]) #tuning #assist{padding-inline:6px}
+ :where([data-mode=comic]) #tuning p,:where([data-mode=comic]) .tune-title{display:none}
+}
+@media(max-width:356px){
+ :where([data-mode=comic]) #hud{font-size:15px}
+ :where([data-mode=comic]) #hud small{font-size:12px}
+ :where([data-mode=comic]) #tuning{top:14svh}
+ :where([data-mode=comic]) #exit{top:10px;right:8px;width:38px;height:38px}
+}
+
+@media(max-width:900px) and (min-width:621px) and (min-height:551px){
+ :where([data-mode=comic]) #home h1{font-size:min(14vw,10svh)}
+ :where([data-mode=comic]) #home .copy>p{max-width:32em}
+ :where([data-mode=comic]) #home .slot{height:min(70vw,48svh)}
+}
+@media(max-width:620px) and (max-height:770px){
+ :root:where([data-mode=comic]){--nav:60px}
+ :where([data-mode=comic]) main section{padding-top:calc(var(--nav) + 21px)}
+ :where([data-mode=comic]) #home h1{font-size:clamp(58px,9.8svh,77px)}
+ :where([data-mode=comic]) #home .copy>p{font-size:15px;margin-top:14px}
+ :where([data-mode=comic]) #home .actions{margin-top:16px}
+ :where([data-mode=comic]) #home .slot{height:clamp(270px,min(93vw,45svh),365px);margin-top:15px}
+}
+@media(max-width:900px) and (max-height:550px) and (min-width:621px) and (orientation:landscape){
+ :where([data-mode=comic]) #home h1{font-size:min(9.5vw,16.8svh);margin-top:.2em}
+ :where([data-mode=comic]) #home .actions{margin-top:12px}
+ :where([data-mode=comic]) #home .intro{font-size:15px;margin-bottom:8px}
+ :where([data-mode=comic]) #home{padding-bottom:15px}
+ :where([data-mode=comic]) #home .copy>p{font-size:13px}
+}
+@media(max-width:900px){
+ :where([data-mode=comic]) .playing .sound{top:12px;left:12px;right:auto;bottom:auto}
+ :where([data-mode=comic]) #game-keys::before{display:none}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :where([data-mode=comic]) .playing .sound{top:9px;left:9px;right:auto;bottom:auto;width:34px;height:34px;padding:0}
+ :where([data-mode=comic]) .playing .sound span{display:none}
+}
+@media(min-width:901px) and (max-aspect-ratio:5/4){
+ :where([data-mode=comic]) #tuning{left:3vw;width:16vw;flex-direction:column;top:50%;transform:translateY(-50%);gap:12px}
+}
+:where([data-mode=comic]) #scene.still canvas{width:min(92%,78svh)!important}
+@media(max-width:999px){
+ :where([data-mode=comic]) #scene.still canvas{width:min(92%,calc((100svh - 300px) * 1.5))!important}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :where([data-mode=comic]) #scene.still canvas{width:min(48vw,70svh)!important}
+ :where([data-mode=comic]) #tuning{top:39%}
+}
+
+:where([data-mode=comic]) #scene .drag-web{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;filter:drop-shadow(0 3px 2px #060d4138)}
+
+/* Use the stage as a percentage reference so non-overlay scrollbars are excluded. */
+@media(max-width:620px),(max-width:900px) and (min-height:551px),(max-width:900px) and (orientation:portrait){
+ :where([data-mode=comic]) .mobile-panel{inset-inline:-5.55555%}
+}
+@media(min-width:460px) and (max-width:620px) and (max-height:810px){
+ :where([data-mode=comic]) #home h1{font-size:13.7vw;line-height:1.04;transform:rotate(-3deg);margin:.35em 0 0 .045em}
+ :where([data-mode=comic]) #home h1>span,:where([data-mode=comic]) #home h1 strong{display:inline-block;vertical-align:baseline;margin:0}
+ :where([data-mode=comic]) #home .copy>p{max-width:30em;font-size:16px;margin-top:13px}
+ :where([data-mode=comic]) #home .slot{height:clamp(282px,47svh,383px)}
+ :where([data-mode=comic]) #tip{bottom:10%;left:7%}
+}
+
+/* A brief double pulse. The outer groups aim the ripples away from the model. */
+.sense-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:sense-fade 1.7s both}
+.sense-ray{animation:sense-pulse 1.5s ease-in-out both}
+@keyframes sense-pulse{
+  0%{transform:scale(.1,.35);opacity:0}
+  17%,59%{transform:translateX(10px) scale(1.04,1);opacity:1}
+  38%{transform:translateX(2px) scale(.84,.64)}
+  77%{transform:translateX(6px) scale(.94,.85);opacity:1}
+  100%{transform:translateX(37px) scale(.65,.35);opacity:0}
+}
+@keyframes sense-fade{0%,85%{opacity:1}100%{opacity:0}}

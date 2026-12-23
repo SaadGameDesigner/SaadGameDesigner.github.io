@@ -1,0 +1,135 @@
+/* Leave space for the mode switch and contact link on smaller laptops. */
+@media(min-width:901px){
+ #nav a[href="#experience"] span{display:none}
+ header .bar #nav{gap:clamp(18px,2.05vw,36px)}
+}
+@media(min-width:901px) and (max-width:1310px){
+ header .bar #nav{position:static;transform:none;margin-inline:auto 0;gap:clamp(12px,1.5vw,21px)}
+}
+@media(min-width:901px) and (max-width:995px){
+ header .bar #nav a{font-size:13px}
+ header .bar .brand{font-size:18px;gap:6px}
+ header .bar .contact{font-size:13px;gap:6px;padding-inline:10px 6px}
+}
+@media(max-width:900px){
+ #nav a[href="#experience"]{gap:0;white-space:pre}
+ #nav.open{max-height:calc(100dvh - var(--nav) - 8px);overflow-y:auto}
+}
+@media(max-width:365px){
+ #nav a[href="#experience"]{font-size:17px}
+}
+
+#experience{padding-block:calc(var(--nav) + 24px) 48px}
+#experience-title{font-size:clamp(46px,min(5.5vw,8.5svh),96px);line-height:1.01}
+#experience-title span{color:var(--fire)}
+#experience .timeline{margin-top:clamp(20px,3vh,37px);max-width:42em}
+#experience [role=tablist]{display:flex;gap:clamp(20px,2.45vw,44px);border-bottom:1px solid var(--line)}
+#experience [role=tab]{
+ position:relative;display:flex;align-items:center;gap:.44em;min-height:44px;
+ padding:8px 0 13px;letter-spacing:-.025em;font-size:clamp(15px,1.22vw,21px);font-weight:680;
+}
+#experience [role=tab]::after{
+ content:'';position:absolute;bottom:-2px;left:0;right:0;height:4px;background:var(--fire);
+ border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .22s;
+}
+#experience [role=tab][aria-selected=true]::after{transform:none}
+#experience [role=tab] svg{width:1.32em;height:1.32em;stroke:var(--ink);fill:transparent;transition:fill .2s,rotate .2s}
+#experience [role=tab].stamped svg{fill:#ffc134}
+@media(hover:hover){
+ #experience [role=tab]:hover svg{rotate:-12deg;fill:#ffdb82}
+ #experience [role=tab][aria-selected=false]:hover:after{transform:scaleX(.45)}
+}
+.ticket-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#experience .records{display:grid}
+#experience .record{
+ grid-area:1/1;align-self:start;line-height:1.45;letter-spacing:-.016em;
+ font-size:clamp(15px,1.15vw,20px);margin-top:clamp(18px,2.6svh,36px)
+}
+/* Reserve space for the longest entry. Selecting a ticket keeps the tabs still. */
+#experience .record[hidden]{display:block!important;visibility:hidden}
+#experience .record h3{margin:0 0 .18em;font-size:1.53em;letter-spacing:-.05em;line-height:1.17}
+#experience .record b,#experience .record>span{display:block;font-weight:620}
+#experience .record p{margin:.52em 0 0;text-wrap:pretty;color:#4c4b47;max-width:64ch}
+#experience .record h3:not(:first-child){margin-top:1em}
+#experience .record:not(.design-role) p{font-size:1.13em;line-height:1.53;margin-top:1em}
+#experience .record:not(.design-role) h3{font-size:1.9em}
+#experience .record>span{font-size:.93em;margin-block:.6em .25em}
+#experience .record:not(.design-role) b{font-size:1.15em}
+html[data-mode=comic] #experience .copy{max-width:38vw}
+html[data-mode=comic] #experience-title{font-size:clamp(51px,min(6.5vw,9svh),106px);letter-spacing:.01em}
+html[data-mode=comic] #experience [role=tablist]{border-color:var(--ink);border-width:2px}
+html[data-mode=comic] #experience [role=tab]{font-weight:810}
+html[data-mode=comic] #experience [role=tab]:after{height:6px;clip-path:polygon(0 40%,100% 0,96% 86%,3% 100%)}
+html[data-mode=comic] #experience .record p{color:#26283a}
+html[data-mode=comic] #experience .record h3{font-weight:810}
+html[data-mode=comic] #experience .record>span{color:#16429c}
+body[data-section=experience] #tip{bottom:4%;left:13%}
+body[data-section=experience] #tip.quiet{opacity:1}
+#replay-stars{
+ position:absolute;bottom:3%;right:17%;width:42px;height:42px;pointer-events:auto;
+ display:grid;place-items:center;border:1.5px solid var(--ink);color:var(--ink);background:var(--paper);border-radius:50%;
+}
+#replay-stars svg{transition:transform .36s}
+#replay-stars:hover svg{transform:rotate(-60deg)}
+html[data-mode=comic] #replay-stars{background:var(--sun);border-radius:3px;box-shadow:2px 3px var(--ink)}
+.ticket-confetti{overflow:hidden}
+.ticket-confetti i:nth-child(5n){height:15px;width:15px;clip-path:polygon(50% 0,64% 34%,100% 38%,72% 63%,81% 100%,50% 80%,19% 100%,28% 63%,0 38%,36% 34%)}
+html[data-mode=comic] .ticket-confetti i:nth-child(3n+1){background:#ec1835!important}
+html[data-mode=comic] .ticket-confetti i:nth-child(3n+2){background:#ffda45!important}
+html[data-mode=comic] .ticket-confetti i:nth-child(3n){background:#2169ff!important}
+
+/* A tactile set of buttons for browsers without WebGL. */
+.paper-tickets{
+ display:grid;grid-template:repeat(3,minmax(0,1fr))/minmax(0,1fr);
+ gap:5%;width:min(74%,58svh);height:67%;min-width:0
+}
+.paper-tickets button{
+ display:flex;align-items:center;gap:5%;width:100%;min-width:0;height:100%;position:relative;
+ padding-inline:6%;border:2px solid var(--ink);background:#fff6de;--accent:var(--fire);
+ border-radius:12px;box-shadow:0 5px var(--ink);rotate:-3deg;font-size:clamp(13px,1.5vw,24px);
+ font-weight:760;letter-spacing:-.035em;transition:scale .3s;
+}
+.paper-tickets button:nth-child(2){rotate:2deg}
+.paper-tickets button.selected{scale:1.07;background:#ffb47a}
+.paper-tickets svg:first-child{width:17%;height:auto;stroke-width:2.8}
+.paper-tickets svg:last-child{width:15%;height:auto;margin-left:auto}
+.paper-tickets .stamped svg:last-child{fill:#ffb400}
+html[data-mode=comic] .paper-tickets button.selected{background:var(--sun)}
+@media(min-width:901px) and (max-height:780px){
+ #experience-title{font-size:min(5vw,7.8svh)}
+ #experience .timeline{margin-top:14px}
+ #experience .record{margin-top:16px;line-height:1.4}
+}
+@media(max-width:1100px){
+ #experience [role=tablist]{gap:16px}
+ #experience [role=tab]{font-size:14px}
+}
+@media(max-width:620px),(max-width:900px) and (min-height:551px),(max-width:900px) and (orientation:portrait){
+ #experience{justify-content:flex-start;padding-bottom:36px}
+ #experience .copy{display:contents}
+ #experience-title,#experience .timeline{width:100%;max-width:630px}
+ #experience-title{font-size:clamp(40px,10.6vw,62px)}
+ html[data-mode=comic] #experience-title{font-size:clamp(46px,12vw,73px)}
+ #experience .slot{height:clamp(305px,89vw,478px);margin-top:6px}
+ #experience .timeline{order:1;margin-top:14px}
+ #experience .record{font-size:16px}
+ #experience .record[hidden]{display:none!important}
+ #experience [role=tablist]{gap:clamp(14px,6.5vw,40px)}
+ #experience [role=tab]{font-size:clamp(14px,3.8vw,17px)}
+ body[data-section=experience] #audio{position:absolute;top:calc(var(--photo-top) - 63px);bottom:auto;right:5vw}
+ body[data-section=experience] #tip{bottom:4%;left:10%}
+ #replay-stars{right:9%;bottom:2%}
+ .paper-tickets{width:min(80%,410px);gap:6%}
+}
+@media(max-width:365px),(min-width:621px) and (max-width:840px) and (max-height:550px){
+ #experience [role=tablist]{gap:10px}
+ #experience [role=tab]{font-size:13px;gap:.25em}
+ #experience [role=tab] svg{width:1.16em}
+}
+@media(min-width:621px) and (max-width:900px) and (max-height:550px) and (orientation:landscape){
+ #experience-title,html[data-mode=comic] #experience-title{font-size:5.3vw}
+ #experience [role=tablist]{justify-content:space-between;gap:4px}
+ #experience [role=tab]{font-size:clamp(11px,1.68vw,14px)}
+ .paper-tickets{width:min(66%,71svh)}
+ .paper-tickets button{font-size:12px;gap:2%;padding-inline:4%}
+}

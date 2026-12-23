@@ -1,3 +1,5 @@
+import {installSwitch, isComic} from './studio/mode.js'
+import {projectWeb} from './studio/project-web.js'
 import { framePortraits, mountGameplay, setImage } from './media.js'
 import '@fontsource-variable/dm-sans'
 import { projects } from './content.js'
@@ -46,7 +48,6 @@ function showRescueStudy(project) {
   overview.append(byline, make('p', study.ownership), actions)
   $('.opening .spread').replaceWith(overview, still)
 
-  $('#choices').closest('section').append($('#rescue-diagrams').content.cloneNode(true))
   const timeline = make('figure')
   timeline.className = 'timeline'
   const counts = make('ol')
@@ -265,3 +266,8 @@ if (index < 0) {
 }
 // Reveal the populated layout in a single paint, without the empty template jumping.
 $('main').hidden = false
+
+// The charm depends on the project class assigned above.
+const showWeb = document.body.matches('.case:is(.rescue,.puzzle,.town)') ? projectWeb() : undefined
+showWeb?.(isComic())
+installSwitch({switchTo: showWeb})

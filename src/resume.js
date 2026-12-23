@@ -1,3 +1,4 @@
+import {installResumeMode} from './studio/inside.js'
 import '@fontsource-variable/dm-sans'
 import { projects } from './content.js'
 import { framePortraits, mountGameplay, setImage } from './media.js'
@@ -97,3 +98,5 @@ function mountCartridges() {
 mountCartridges()
 mountReader()
 mountDoodles(document.querySelector('.intro'))
+
+installResumeMode()

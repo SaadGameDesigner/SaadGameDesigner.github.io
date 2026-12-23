@@ -1,0 +1,27 @@
+@font-face{font-family:Bang;src:url('/node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Headline;src:url('/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@media screen{
+html:where([data-mode=comic]):root,:where([data-mode=comic]) body.case,:where([data-mode=comic]) body#resume{--ink:#0c1225;--accent:#e81737;--paper:#fffaf1;--line:#20244240;--rust:#b50e26;--cursor-grab:url('/assets/studio/cursors/grab.svg') 17 17,grab;--cursor-grabbing:url('/assets/studio/cursors/grabbing.svg') 17 17,grabbing}
+:where([data-mode=comic]) body.case .brand{font:400 27px Bang,sans-serif;letter-spacing:.025em}
+:where([data-mode=comic]) body.case header,:where([data-mode=comic]) body#resume .toolbar{border-bottom:3px solid var(--ink)}
+:where([data-mode=comic]) body.case .brand img{width:1.45em}
+:where([data-mode=comic]) body.case .back:hover,:where([data-mode=comic]) .record-links a:hover{color:var(--rust)}
+:where([data-mode=comic]) body.case h1,:where([data-mode=comic]) body#resume h1{font-family:Bang,sans-serif;font-weight:400;letter-spacing:.018em;line-height:1.04}
+:where([data-mode=comic]) body.case .wrap h2,:where([data-mode=comic]) body#resume h2{font-family:Headline,sans-serif;font-weight:400;letter-spacing:.008em;text-transform:uppercase;line-height:1.18;font-size:clamp(26px,2.75vw,52px)}
+:where([data-mode=comic]) body.case .wrap h1{font-size:clamp(42px,5.35vw,88px)}
+}
+@media screen and (any-pointer:fine){
+ html:where([data-mode=comic]),:where([data-mode=comic]) body,:where([data-mode=comic]) dialog{cursor:url('/assets/studio/cursors/pointer.svg') 3 3,auto}
+ :where([data-mode=comic]) a,:where([data-mode=comic]) button{cursor:url('/assets/studio/cursors/action.svg') 13 3,pointer}
+ :where([data-mode=comic]) a[href]:not([href^="#"],[href^="mailto:"],[download]){cursor:url('/assets/studio/cursors/link.svg') 17 17,pointer}
+}
+
+@media screen{
+ :where([data-mode=comic]) .toolbar .download{background:var(--accent);color:white;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:2px}
+ :where([data-mode=comic]) .toolbar .download:hover{background:#be1026;box-shadow:4px 5px var(--ink)}
+ :where([data-mode=comic]) .toolbar .download:active{box-shadow:none}
+}
+@media screen and (max-width:380px){
+ :where([data-mode=comic]) body.case .brand{font-size:21px;gap:6px}
+ :where([data-mode=comic]) body.case .back{font-size:14px}
+}

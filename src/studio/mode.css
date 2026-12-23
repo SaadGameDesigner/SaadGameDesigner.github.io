@@ -1,0 +1,160 @@
+/* The full biography and its hand-drawn underline come from the main portfolio. */
+#about .copy>p{max-width:60ch;margin-top:.95em;line-height:1.48;text-wrap:pretty}
+#about p span{position:relative;white-space:nowrap;font-weight:650;color:var(--ink)}
+#about p svg{position:absolute;left:0;bottom:-.2em;width:100%;height:.45em;color:var(--fire)}
+@media(min-width:901px){
+ #about{padding-block:calc(var(--nav) + 24px) 48px}
+ #about .eyebrow{margin-bottom:.8em}
+ #about h2{font-size:clamp(48px,4.8vw,82px)}
+ #about .copy>p{font-size:clamp(16px,1.28vw,21px)}
+ #about .actions{margin-top:1.5em}
+}
+@media(min-width:901px),(min-width:621px) and (max-height:550px) and (orientation:landscape){
+ html[data-mode=comic] #about .copy{max-width:38vw}
+}
+@media(min-width:901px) and (max-height:780px){
+ #about .copy>p{font-size:16px;margin-top:.8em;line-height:1.45}
+}
+@media(max-width:620px),(max-width:900px) and (min-height:551px),(max-width:900px) and (orientation:portrait){
+ body[data-section=about] .sound{position:absolute;top:calc(var(--photo-top) + 16px);bottom:auto;right:8vw}
+}
+
+/* A consistent control in the portfolio, résumé and project headers. */
+html:not([data-mode=comic]) .only-comic,
+html[data-mode=comic] .only-classic{display:none!important}
+#mode{
+  position:relative;display:inline-grid;place-items:center;flex:none;align-self:center;
+  width:44px;height:44px;margin:0 15px 0 auto;padding:0;
+  border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);
+  background:var(--paper);outline-offset:4px;isolation:isolate;
+  transition:background .24s,box-shadow .24s,transform .24s;
+}
+#mode img{display:block;width:25px;height:auto;transition:transform .34s cubic-bezier(.2,.9,.2,1.6)}
+#mode .only-comic{width:24px}
+#mode:focus-visible{outline:3px solid #1459cc}
+#mode-hint{
+  position:absolute;top:calc(100% + 11px);left:50%;white-space:nowrap;
+  font:650 13px/1.25 DM,"DM Sans Variable",sans-serif;letter-spacing:-.018em;
+  padding:8px 11px;background:var(--ink);color:white;border-radius:7px;
+  pointer-events:none;opacity:0;transform:translate(-50%,-4px);transition:opacity .15s,transform .15s;
+}
+#mode-hint:before{content:'';position:absolute;bottom:100%;left:calc(50% - 6px);border:6px solid transparent;border-bottom-color:var(--ink)}
+#mode:is(:hover,:focus-visible) img{transform:rotate(-14deg) scale(1.08)}
+#mode:focus-visible #mode-hint{opacity:1;transform:translate(-50%,0)}
+@media(hover:hover){
+ #mode:hover{background:#ff6541;box-shadow:0 3px var(--ink);transform:translateY(-2px)}
+ #mode:hover #mode-hint{opacity:1;transform:translate(-50%,0);transition-delay:.24s}
+}
+#mode[aria-pressed=true]{border-radius:3px;border-width:2px;background:#ffda45;box-shadow:3px 3px var(--ink);transform:skew(-6deg)}
+#mode[aria-pressed=true]:hover{background:#ffed9f;box-shadow:4px 5px var(--ink);transform:skew(-6deg) translateY(-2px)}
+#mode[aria-pressed=true] img{rotate:5deg}
+#mode:active{box-shadow:none;transform:translateY(1px)}
+#mode + .contact{margin-left:0}
+body:is(.case,#resume) header:has(#mode){z-index:6}
+body:is(.case,#resume) header a:nth-child(2){margin-left:auto}
+body:is(.case,#resume) #mode{margin:0 0 0 20px;width:39px;height:39px}
+body:is(.case,#resume) #mode-hint{left:auto;right:0;translate:50% 0}
+body:is(.case,#resume) #mode-hint:before{left:auto;right:12px}
+@media(min-width:901px) and (max-width:1140px){
+ .bar #nav{position:static;margin-left:auto;transform:none;gap:clamp(14px,1.8vw,23px)}
+ .bar #nav a{font-size:14px}
+ .bar .contact{font-size:14px}
+ .bar #mode{width:38px;height:38px;margin-right:11px}
+}
+@media(max-width:900px){
+ .bar #mode{width:39px;height:39px;margin-right:13px}
+ #mode img{width:22px}
+ .bar #mode .only-comic{width:21px}
+}
+@media(max-width:540px){
+ .bar #mode{width:36px;height:36px;margin-right:10px}
+ body:is(.case,#resume) #mode{margin-left:11px;width:34px;height:34px}
+ body.case .brand{font-size:18px;gap:5px}
+ body.case .back{font-size:14px}
+ body.case .brand img{width:27px}
+ html[data-mode=comic] body.case .brand{font-size:21px;gap:6px}
+ body#resume .toolbar :is(.download,.return){gap:4px;font-size:13px}
+ body#resume .toolbar .download{padding-inline:9px}
+}
+@media(min-width:366px) and (max-width:410px){
+ .bar .contact{font-size:12px;padding-inline:9px 4px;gap:5px}
+ html[data-mode=comic] .bar .contact{padding:7px 8px}
+ .bar #hamburger{margin-left:8px}
+ .bar #mode{margin-right:9px}
+}
+@media(min-width:366px) and (max-width:385px){
+ html:not([data-mode=comic]) .bar .brand{font-size:16px;white-space:nowrap}
+ .bar .contact{font-size:11px;white-space:nowrap}
+}
+@media(max-width:365px){
+ .bar .contact{font-size:0;padding:3px;gap:0}
+ .bar .contact svg{font-size:14px}
+ html[data-mode=comic] .bar .contact{padding:6px}
+ html[data-mode=comic] .bar .contact svg{font-size:15px}
+ .bar #mode{margin-right:12px}
+ .bar #hamburger{margin-left:11px}
+}
+@media(max-width:370px){
+ .case header.wrap{width:94%}
+ body.case .brand{font-size:16px}
+ body.case .back{font-size:12px}
+ body#resume .toolbar :is(.download,.return){font-size:12px}
+ body#resume .toolbar .download{padding-inline:6px}
+ body:is(.case,#resume) #mode{margin-left:8px}
+}
+@media print{#mode,#swing{display:none!important}}
+
+/* Both mode switches share the same left-to-right swing. */
+html[data-swing]{scroll-behavior:auto!important;scroll-snap-type:none;overflow-anchor:none}
+html[data-swing] #mode-hint{opacity:0}
+html[data-swing] #mode{pointer-events:none}
+#swing{
+  position:fixed;inset:0;z-index:2147483646;overflow:hidden;isolation:isolate;
+  touch-action:none;overscroll-behavior:none;user-select:none;pointer-events:auto;
+  contain:strict;
+}
+#swing .wipe{
+  position:absolute;inset:0 -25vw;
+  overflow:hidden;
+  background:#070c22;will-change:transform;
+}
+#swing .wipe:before,#swing .wipe:after,#swing .halftone{
+  content:'';position:absolute;inset:0 .68vw;background:#fff8df;
+}
+#swing .wipe:after{inset:0 1.32vw;background:#ed142f}
+#swing .halftone{
+  inset:0 3.4vw;
+  z-index:1;
+  background:radial-gradient(circle,#040c7044 1.6px,transparent 1.85px) 0 0/7px 7px,
+    radial-gradient(ellipse,#76e0ff 0%,#1464f5 38%,#0d279f 78%);
+  border-inline:3px solid #070c22;
+}
+#swing .print-art{
+  position:absolute;inset:0 4.1vw;width:calc(100% - 8.2vw);height:100%;z-index:2;
+  stroke:none;fill:none;pointer-events:none;
+}
+#swing .rider,#swing [data-joint],#swing .rider canvas{
+  position:absolute;transform-origin:0 0;
+}
+#swing .rider{
+  top:0;left:0;will-change:transform;
+  filter:drop-shadow(1px -1px 0 #fff9de) drop-shadow(-2px 1px 0 #fff9de);
+}
+
+/* Use one sloping edge for the skyline. The opposite transform on the
+   artwork keeps the towers vertical without nested full-screen clip paths. */
+@supports (transform:skewX(atan2(1px,2px))){
+ .panels .ink-panel{
+   --slope:atan2(calc(-.254 * var(--panel)),calc(100vh - var(--nav)));
+   overflow:hidden;clip-path:none;transform-origin:bottom left;
+   transform:skewX(var(--slope));
+ }
+ .panels .ink-panel::after{
+   clip-path:none;
+   transform:skewX(calc(-1 * var(--slope)));transform-origin:bottom left
+ }
+ .panels .ink-panel::before{
+   z-index:1;clip-path:none;right:auto;width:2.2%;
+   background:linear-gradient(90deg,#0c1225 36%,#ec1435 36%)
+ }
+}

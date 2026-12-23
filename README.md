@@ -1,36 +1,25 @@
 # Saad Ahmed — Game Designer
 
-V3 is a static portfolio built with Vite. Use Node 20.19+ or 22.12+ and npm. On a fresh checkout run `npm ci`, then `npm run dev`. Test with `npm test`. Build with `npm run build` and serve dist using `npm run preview`.
+This is a static Vite portfolio with two themes, Classic and Comic. New visitors start in Classic. The theme follows visitors between the portfolio, résumé and project pages. The switch plays a swing animation. Escape skips it.
 
-## Media
+## Local development
 
-Put new gameplay videos, screenshots or photos in [assets/incoming](assets/incoming/). Include the project name in the filename. These drafts stay out of the production build. See the [asset guide](assets/README.md) for live filenames and how to connect replacements.
+Use Node 20.19+ or 22.12+ and npm. On a fresh checkout, run `npm ci` and `npm run dev`. Run `npm test`, then `npm run build` and `npm run preview` to check the production output. The optional browser suite in `scripts/check-portfolio.cjs` needs Playwright and Chrome. With the preview running on port 4173, run `node scripts/check-portfolio.cjs`. Set `PORTFOLIO_URL` to use another local server.
 
-## Add a project to Archives
+The GitHub Pages workflow runs the install, tests and build on pushes to main. It publishes only `dist/`. Commit the source, assets and lockfile together. Keep generated files, drafts and backups local.
 
-1. Put the screenshot in assets/archive. A 16:9 WebP works best.
-2. In src/content.js, duplicate an object inside the archive array. Update name, kind, image (for example, `archive/my-game.webp`), alt (describe the screenshot) and description (your contribution).
-3. Refresh the thumbnails using the [asset guide](assets/README.md) and review the folder list at #archives. The count and project window update automatically. Rebuild before publishing.
+## Homepage and themes
 
-The archive in src/archive.js displays a folder list. Hover or focus a row to preview it. Up and Down move between folders. Click or press Enter to open a project, then use Left and Right to browse. Escape closes the project.
+- Edit the introduction, biography, experience, education and contact links in `index.html`.
+- `src/studio/studio.js` controls navigation, the game, project selection and the static fallback. `src/studio/scene.js` loads separately on WebGL 2 devices. Browsers with Data Saver enabled use the lightweight version.
+- `src/studio/models.js` builds both sets of objects. Drag the models to rotate them. Click the profile pass to flip it. `src/studio/pass.js` draws the reverse in both modes.
+- `src/studio/mode.js` handles the switch. `src/studio/home.css` loads the shared layout and scoped theme rules. The two playable demos are in `classic-game.js` and `comic-game.js`.
+- Select all three experience tickets to trigger confetti. The replay button clears the collection. The tabs support arrow keys, Home and End.
 
-The projects array feeds Selected work and the interactive résumé. The cards use responsive screenshots. The résumé also offers the original PDF for download.
+## Editing projects
 
-Edit the biography and links in index.html. src/main.js connects the project viewer, archive and looping typewriter title. src/styles.css controls motion, colors and typography. The introduction uses inline SVG doodles. The portfolio uses full animation regardless of the system motion preference. The project cards, experience tickets and envelope float continuously. Collecting all three ticket stars triggers full-screen confetti.
+Keep draft gameplay clips and screenshots in [assets/incoming](assets/incoming/). See the [asset guide](assets/README.md) for live files and preview sizes.
 
-## Doodle interactions
+Edit the projects and archive arrays in `src/content.js`. Each case study uses `project.html?project=slug`. The video field identifies the MP4 and matching WebP poster. Videos load on request. The résumé links to the same projects and offers the original PDF.
 
-Move close to a doodle to nudge it. Drag slowly to place it or release quickly to throw. Escape cancels an active throw before release. Resizing the hero restores the responsive arrangement.
-
-src/doodles.js handles the gestures and uses the original Play Lab solver in src/physics.js. The automated tests include timed pointer events for throwing and settling.
-
-The local portfolio-v1.zip and portfolio-v2.zip backups contain the earlier designs. The physics tests exercise the shared solver.
-
-## Featured projects
-
-Each entry in src/content.js has a unique slug used by project.html?project=slug. Click either side card, swipe the front screen or use the arrows to switch projects. Edit summary for the detail page. The video field identifies a matching MP4 and WebP poster in assets/videos. Gameplay loads when someone opens a recording. Check playback cues and [refresh previews](assets/README.md#refreshing-previews) after replacing footage. The case study layout is in project.html, src/project.css and src/project.js.
-
-
-## About me
-
-The player pass uses WebP sizes of assets/profile/Profile_Pic.jpeg with the original as a fallback. The .pass-photo frame in src/styles.css crops the square photo and applies grayscale without changing the source file. Adjust width and top on .pass-photo img to fine-tune the crop. The pass and bio are in index.html. Drag horizontally to swing the pass. Click or tap to flip it and reveal the invitation.
+To add an archive entry, add a reviewed screenshot to `assets/archive/` and duplicate an archive object in the data file. Update the title, category, image, alt text, description and skills. Add a matching TV image for each theme in `assets/studio/`. The first fallback is `archives.webp`, then `archives1.webp`, `archives2.webp` and so on. Run the tests and review the project in both modes.

@@ -8,8 +8,14 @@
   <title>Saad Ahmed — Game Designer Résumé</title>
   <link rel="icon" href="/assets/icons/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="/src/styles.css">
-  <link rel="stylesheet" href="/src/resume.css">
+  <link rel="stylesheet" href="/src/studio/resume-page.css">
+  <script>
+    // Restore the shared theme before first paint, even on a direct case study link.
+    try {
+      if ((localStorage.getItem('saad:pocket:mode') ?? sessionStorage.getItem('saad:pocket:mode')) === 'comic')
+        document.documentElement.dataset.mode = 'comic'
+    } catch {}
+  </script>
 </head>
 <body id="resume">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,9 +31,16 @@
   </svg>
   <a class="skip" href="#projects">Skip to projects</a>
   <header class="toolbar">
-    <a href="./index.html" class="return"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to portfolio</a>
+    <a href="./index.html" class="return" aria-label="Back to portfolio"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Back<span> to portfolio</span></span></a>
+    <button type="button" id="mode" aria-label="Comic mode" aria-pressed="false" aria-describedby="mode-hint">
+    <img class="only-classic" src="/assets/studio/arachnid.svg" width="24" height="24" alt="">
+    <img class="only-comic" src="/assets/icons/mark.svg" width="24" height="20" alt="">
+    <span id="mode-hint" role="tooltip">Switch to Comic mode</span>
+    <span class="mode-label" aria-hidden="true">Comic<span> mode</span></span>
+    <span class="mode-track" aria-hidden="true"></span>
+  </button>
     <a class="download" href="./assets/Resume/Saad_Ahmed_Game_Designer.pdf" download="Saad_Ahmed_Game_Designer.pdf" aria-label="Download résumé PDF">
-      Download PDF <svg aria-hidden="true"><use href="#download"/></svg>
+      <span><span>Download </span>PDF</span> <svg aria-hidden="true"><use href="#download"/></svg>
     </a>
   </header>
   <main>
@@ -45,7 +58,7 @@
       <address>
         <span><svg aria-hidden="true"><use href="#pin"/></svg>Lahore, Pakistan</span>
         <a href="mailto:saad22oct2006@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>saad22oct2006@gmail.com</a>
-        <a href="https://saadgamedesigner.github.io/"><svg aria-hidden="true"><use href="#globe"/></svg>saadgamedesigner.github.io</a>
+        <a href="./index.html"><svg aria-hidden="true"><use href="#globe"/></svg>saadgamedesigner.github.io</a>
         <a href="https://www.linkedin.com/in/saad-ahmed-profile/">LinkedIn<svg class="external" aria-hidden="true"><use href="#arrow"/></svg></a>
       </address>
       <p class="profile">I started building games in Unity in 2025. After six solo projects, I shifted to game design in late 2026. I’m seeking a Game Designer Intern or Junior Game Designer role focused on mechanics and level design.</p>

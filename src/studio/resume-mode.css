@@ -1,0 +1,147 @@
+/* Loaded on screen for the pocket résumé only. */
+/* Keep toolbar focus outside the document's scroll-padding for section links. */
+body#resume{padding-top:var(--bar)}
+body#resume .toolbar{position:fixed;inset:0 0 auto}
+body#resume .toolbar #mode{
+  display:inline-flex;align-items:center;gap:9px;margin:0 18px 0 auto;
+  width:auto;height:44px;padding:0 13px;border-radius:30px;
+  font-size:15px;letter-spacing:-.025em;font-weight:650;white-space:nowrap
+}
+body#resume .toolbar #mode img{width:22px}
+#resume .mode-track{
+  width:31px;height:18px;padding:3px;border-radius:18px;background:var(--ink)
+}
+#resume .mode-track:before{
+  content:"";display:block;width:12px;height:12px;border-radius:50%;background:white;
+  transition:transform .35s var(--ease),background .35s
+}
+#resume [aria-pressed=true] .mode-track:before{transform:translateX(13px);background:#ff3850}
+body#resume .toolbar #mode[aria-pressed=true]{border-radius:2px}
+body#resume .toolbar #mode-hint{left:50%;right:auto;translate:none}
+body#resume .toolbar #mode-hint:before{right:calc(50% - 6px)}
+@media(max-width:680px){
+  body#resume .toolbar #mode{font-size:14px;gap:6px;margin-right:12px;padding-inline:10px;height:40px}
+  body#resume .toolbar #mode img{width:19px}
+  #resume .mode-label span{display:none}
+}
+@media(max-width:960px){
+  body#resume .toolbar #mode-hint{display:none}
+}
+@media(max-width:520px){
+  #resume .toolbar a span span{display:none}
+  body#resume .toolbar #mode{margin-inline:auto}
+  body#resume .toolbar .download{padding:9px 14px}
+}
+@media(max-width:360px){
+  body#resume .toolbar #mode{padding-inline:7px}
+  body#resume .toolbar .download{padding-inline:10px}
+}
+
+/* The two inked corners sit behind the original draggable résumé doodles. */
+[data-mode=comic] #resume{--sun:#ffda45;--blue:#1157c8}
+[data-mode=comic] #resume main{position:relative;isolation:isolate}
+[data-mode=comic] #resume main:before,
+[data-mode=comic] #resume main:after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;top:0;
+  width:min(31%,530px);height:clamp(190px,20vw,324px);
+  background:url('/assets/studio/web-corner.svg') left top/100% 100% no-repeat;
+  transform-origin:top left;animation:stretch-in .62s var(--ease) backwards
+}
+[data-mode=comic] #resume main:before{left:0}
+[data-mode=comic] #resume main:after{right:0;transform-origin:top right;transform:scaleX(-1) translateX(100%)}
+@keyframes stretch-in{from{scale:.62 .48;opacity:0}70%{scale:1.015 1.03}}
+[data-mode=comic] #resume .intro{padding-block:clamp(32px,3vw,60px) 38px}
+#resume .silk{
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  width:100%;height:100%;stroke:var(--ink);stroke-width:5px
+}
+[data-mode=comic] #resume .intro:has(.held) h1{text-shadow:0 0 6px var(--paper)}
+[data-mode=comic] #resume h1 span{
+  color:var(--accent);-webkit-text-stroke:.048em var(--ink);paint-order:stroke fill;
+  text-shadow:.044em .054em var(--ink)
+}
+[data-mode=comic] #resume h1 svg{display:none}
+[data-mode=comic] #resume .profession{
+  width:fit-content;margin-top:12px;padding:.15em .7em;overflow:visible;
+  background:var(--sun);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);
+  font:400 clamp(21px,2.05vw,31px)/1.1 Bang,sans-serif;letter-spacing:.055em;
+  transform:rotate(-3deg) skew(-5deg);animation:tag-in .55s .14s var(--ease) backwards
+}
+@keyframes tag-in{from{scale:.8;opacity:0}65%{scale:1.08}}
+[data-mode=comic] #resume .profession:after{display:none}
+[data-mode=comic] #resume address{margin-top:30px}
+[data-mode=comic] #resume address svg{color:var(--rust)}
+[data-mode=comic] #resume .intro .doodles img{filter:drop-shadow(2px 4px var(--ink))}
+[data-mode=comic] #resume .intro .pad{
+  content:url('/assets/studio/comic-pad.svg');--w:clamp(76px,8.6vw,134px);--x:15%;--y:46%;--a:-16deg
+}
+[data-mode=comic] #resume .intro .sword{
+  content:url('/assets/studio/arachnid.svg');--x:84%;--w:clamp(66px,7.2vw,112px);--y:45%;--a:13deg;
+  padding:calc(var(--w)*.12);border-radius:50%;background:var(--sun);border:3px solid var(--ink);
+  box-shadow:inset 0 0 0 3px white
+}
+[data-mode=comic] #resume .intro .stars{--x:23%;--y:25%}
+[data-mode=comic] #resume .intro .cross{--x:78%;--y:33%}
+[data-mode=comic] #resume .intro .doodles :is(.stars,.cross){filter:hue-rotate(335deg) drop-shadow(0 2px white)}
+
+/* A spider follows the existing scroll control. The diamonds still use
+   the reader's earned state, including keyboard and drag input. */
+[data-mode=comic] #resume .track{background:none}
+[data-mode=comic] #resume .trail:before{
+  background:linear-gradient(var(--ink) var(--rail),transparent var(--rail)),
+    repeating-linear-gradient(#282e53 0 4px,transparent 4px 10px);
+  box-shadow:0 0 0 1px var(--paper)
+}
+[data-mode=comic] #resume .trail:after{
+  content:"";position:absolute;bottom:calc(100% - 1px);width:3px;height:24svh;left:calc(50% - 1.5px);
+  z-index:-1;
+  background:var(--ink);box-shadow:0 0 0 1px var(--paper)
+}
+[data-mode=comic] #resume .trail img{
+  content:url('/assets/studio/arachnid.svg');width:36px;rotate:180deg;background:var(--paper);border-radius:50%;
+  filter:drop-shadow(0 2px white) drop-shadow(0 -2px white) drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
+}
+[data-mode=comic] #resume .trail i{border-color:var(--ink);box-shadow:2px 1px var(--ink)}
+[data-mode=comic] #resume .trail .earned{background:var(--sun)}
+[data-mode=comic] #resume .index:before{
+  background:var(--sun);border:2px solid var(--ink);border-radius:2px;box-sizing:border-box;
+  box-shadow:3px 3px var(--ink);transform:translateY(var(--marker,0)) skew(-5deg)
+}
+[data-mode=comic] #resume .index a[aria-current]{font-weight:700}
+[data-mode=comic] #resume .index svg{color:var(--ink)}
+[data-mode=comic] #resume .sheet{border-color:var(--ink);border-width:2px}
+@media(min-width:961px){
+  [data-mode=comic] #resume .sheet{
+    border:0;padding-top:46px;
+    background:linear-gradient(var(--ink),var(--ink)) left top/calc(100% - 62px) 2px no-repeat
+  }
+}
+[data-mode=comic] #resume .shell{
+  border:2px solid var(--ink);color:var(--ink);background:#fffcf3;
+  box-shadow:inset 0 -4px #c6d6fa,4px 4px var(--ink)
+}
+[data-mode=comic] #resume .grooves{background:repeating-linear-gradient(var(--ink) 0 1cqw,transparent 1cqw 4cqw)}
+[data-mode=comic] #resume .grooves:before{background:var(--sun);box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
+[data-mode=comic] #resume .cartridge:is(:hover,:focus-visible) .shell{box-shadow:inset 0 -4px #c6d6fa,5px 7px var(--ink)}
+[data-mode=comic] #resume .cv-entry li:before{border-radius:0;rotate:45deg}
+@media(max-width:960px){
+  [data-mode=comic] #resume .intro .pad{--x:13%;--w:68px}
+  [data-mode=comic] #resume .intro .sword{--x:87%;--w:60px}
+  [data-mode=comic] #resume .index{border-color:var(--ink)}
+  [data-mode=comic] #resume .index:before{
+    display:block;top:auto;left:clamp(0px,calc(var(--rail) - 10px),100% - 20px);bottom:-10px;
+    width:20px;height:20px;z-index:1;pointer-events:none;transform:none;transition:none;
+    background:var(--paper) url('/assets/studio/arachnid.svg') center/contain no-repeat;
+    border:0;border-radius:50%;box-shadow:0 0 0 2px var(--paper)
+  }
+  [data-mode=comic] #resume .index:after{height:3px}
+}
+@media(max-width:680px){
+  [data-mode=comic] #resume main:before,[data-mode=comic] #resume main:after{width:25%;height:clamp(120px,30vw,180px)}
+  [data-mode=comic] #resume .intro{padding-block:28px}
+  [data-mode=comic] #resume h1{font-size:clamp(38px,12.1vw,68px)}
+  [data-mode=comic] #resume .intro .pad{--w:clamp(45px,12vw,66px);--x:10%;--y:47%}
+  [data-mode=comic] #resume .intro .sword{--w:clamp(40px,10vw,58px);--x:90%;--y:47%;border-width:2px;box-shadow:inset 0 0 0 1.5px white}
+  [data-mode=comic] #resume .intro .doodles img{filter:drop-shadow(1px 2px var(--ink))}
+  [data-mode=comic] #resume .profession{font-size:19px}
+}

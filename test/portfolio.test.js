@@ -15,22 +15,26 @@ test('Project names are distinct and screenshots are available', () => {
     if(item.detailImage) assert.ok(item.detailAlt && existsSync('assets/'+item.detailImage))
   }
 })
-test('Archives uses only the folder list and preserves project navigation', () => {
+test('Archives uses a list with keyboard and pointer previews', () => {
   for (const item of archive) assert.ok(item.name && item.kind && item.description)
-  for (const direction of ['Previous','Next']) assert.ok(html.includes(direction+' archive project'))
-  assert.match(html,/href="#archives"/)
-  assert.match(html, /id="archive" class="list"/)
+  assert.match(html, /id="games"/)
+  assert.match(html, /id="archives"/)
+  const home = readFileSync('src/studio/studio.js', 'utf8')
+  for (const action of ['onpointerenter','onfocus','onclick','ArrowLeft','ArrowRight']) assert.ok(home.includes(action))
   assert.doesNotMatch(html, /aria-label="(Grid view|List view|Archive layout)"/)
   for(const [,id] of html.matchAll(/<a [^>]*href="#([^"]+)"/g)) assert.ok(html.includes('id="'+id+'"'))
 })
-test('Introduction, doodles and custom cursors are present', () => {
-  assert.doesNotMatch(html, /id="(?:reset|motion)"/)
-  assert.ok(html.includes("Hi, I'm ") && html.includes('Game Designer</span>'))
-  for (const icon of ['gear','sword','pad','check','cross']) assert.ok(html.includes('class="'+icon+'"'))
-  const css = readFileSync('src/styles.css','utf8')
-  for(const file of ['pointer.svg','action.svg','link.svg','grab.svg','grabbing.svg']){
-    assert.ok(existsSync('assets/cursors/'+file))
-    assert.ok(css.includes('/assets/cursors/'+file))
+test('Both playable themes include cursors and controls', () => {
+  assert.match(html, /Hi, I’m .*Saad/)
+  assert.ok(html.includes('Game Designer</h1>'))
+  for (const id of ['play-game','game-keys','assist','exit','audio','mode']) assert.ok(html.includes('id="'+id+'"'))
+  for (const theme of ['classic','comic']) {
+    const css=readFileSync('src/studio/'+(theme==='comic'?'comic':'studio')+'.css','utf8')
+    const dir=theme==='classic'?'assets/cursors/':'assets/studio/cursors/'
+    for(const file of ['pointer.svg','action.svg','link.svg','grab.svg','grabbing.svg']) {
+      assert.ok(existsSync(dir+file))
+      assert.ok(css.includes('/'+dir+file))
+    }
   }
 })
 
@@ -104,35 +108,27 @@ test('Design breakdowns pair gameplay cues with project-specific level or missio
   }
 })
 
-test('About includes the portrait, pass controls and invitation', () => {
-  assert.ok(existsSync('assets/profile/Profile_Pic.jpeg'))
-  assert.match(html, /class="pass"[^>]*aria-pressed="false"/)
-  assert.match(html, /id="pass-hint"/)
-  assert.match(html, /id="pass-slogan"/)
-  assert.match(html, /src="\/assets\/profile\/Profile_Pic\.jpeg"/)
+test('Both pass renderers share the grid invitation and the flip control', () => {
+  for(const size of [400,800])assert.ok(existsSync('assets/profile/saad-'+size+'.webp'))
+  assert.match(html,/id="flip-pass"[^>]*aria-pressed="false"/)
+  for(const page of ['models','studio'])assert.match(readFileSync('src/studio/'+page+'.js','utf8'),/drawPassBack\(/)
+  const back=readFileSync('src/studio/pass.js','utf8')
+  for(const word of ['Let’s build','something','together.'])assert.ok(back.includes(word))
 })
 
-test('Contact, the envelope and the footer icon use the same email address', () => {
-  const footer = html.match(/<footer[^]*?<\/footer>/)[0]
-  const links = [...footer.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1])
-  assert.equal(links.length, 3)
-  assert.ok(links.every(email => email === links[0]))
-  assert.ok(footer.includes('>' + links[0] + '</a>'))
-  assert.match(footer, /aria-label="Copy email address"/)
-  assert.match(footer, /aria-expanded="false" aria-controls="letter"/)
-  assert.match(footer, /id="letter" tabindex="-1" aria-hidden="true"/)
+test('Contact and the envelope use the displayed email address', () => {
+  const [,email,label]=html.match(/id="mail"[^>]*href="mailto:([^"]+)">([^ <]+)/)
+  assert.equal(email,'saad22oct2006@gmail.com')
+  assert.equal(label,email)
+  assert.match(html,/aria-label="Copy email address"/)
+  assert.ok(readFileSync('src/studio/studio.js','utf8').includes("$('#mail').click()"))
 })
 
-test('Footer includes named profile and email icons alongside Back to top', () => {
-  const base = html.match(/<div class="base">[^]*?<\/footer>/)[0]
-  const icons = base.match(/<nav class="socials"[^]*?<\/nav>/)[0]
-  const links = [...icons.matchAll(/<a href="([^"]+)"[^>]*aria-label="([^"]+)"[^>]*>\s*<svg aria-hidden="true"/g)]
-  assert.deepEqual(links.map(([, href, label]) => [href, label]), [
-    ['https://github.com/SaadGameDesigner', 'GitHub'],
-    ['https://www.linkedin.com/in/saad-ahmed-profile', 'LinkedIn'],
-    ['mailto:saad22oct2006@gmail.com', 'Email Saad Ahmed']
-  ])
-  assert.match(base, /href="#home">Back to top/)
+test('Contact includes named profile links and navigation returns home', () => {
+  for(const [url,name] of [['https://github.com/SaadGameDesigner','GitHub'],['https://www.linkedin.com/in/saad-ahmed-profile/','LinkedIn']]){
+    assert.ok(html.includes('href="'+url+'" target="_blank" rel="noopener">'+name))
+  }
+  assert.match(html, /href="#home"/)
 })
 
 test('Game design experience and education appear between About and Contact', () => {
@@ -147,21 +143,21 @@ test('Game design experience and education appear between About and Contact', ()
   }
 })
 
-test('Each experience ticket has one named stamp and one progress star', () => {
+test('Each experience ticket has a tab, a star and a corresponding record', () => {
   const section = html.match(/<section id="experience"[^]*?<\/section>/)[0]
-  const titles = [...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(match => match[1])
-  assert.equal(titles.length, 3)
-  for (const title of titles) assert.ok(section.includes('aria-label="Stamp ' + title + ' ticket"'))
-  const count = section.match(/class="star-count"[^]*?<\/div>/)[0]
-  assert.equal(count.match(/href="#ticket-star"/g).length, titles.length)
+  const tabs = [...section.matchAll(/role="tab" id="(.+?)-tab"/g)]
+  assert.deepEqual(tabs.map(t=>t[1]), ['work','university','college'])
+  assert.equal(section.match(/href="#star"/g).length,tabs.length)
+  assert.equal(section.match(/class="record(?: design-role)?"/g).length,tabs.length)
+  assert.match(section, /class="ticket-status" role="status"/)
 })
 
-test('Project cards, tickets and envelope float without pause buttons', () => {
+test('A single scene drives the continuously floating models', () => {
   assert.doesNotMatch(html, /card-motion|ticket-motion|mail-motion|aria-label="Pause /)
-  const css = readFileSync('src/styles.css','utf8')
-  for (const name of ['float-card','ticket-float','mail-float']) {
-    assert.match(css, new RegExp('animation:' + name + '[^;}]*infinite'))
-  }
+  assert.equal(html.match(/id="scene"/g).length,1)
+  const scene=readFileSync('src/studio/scene.js','utf8')
+  assert.match(scene,/requestAnimationFrame\(render\)/)
+  assert.match(scene,/Math.sin\(1.72\*time\)/)
 })
 
 test('Main navigation includes each portfolio section and the résumé', () => {
@@ -169,17 +165,15 @@ test('Main navigation includes each portfolio section and the résumé', () => {
   for (const id of ['home', 'work', 'archives', 'about', 'experience', 'contact']) {
     assert.ok(nav.includes('href="#' + id + '"'))
   }
-  assert.match(nav, /href="#experience">Experience &amp; Education/)
+  assert.match(nav, /href="#experience" aria-label="Experience &amp; education"/)
   assert.match(nav, /Résumé/)
 })
 
-test('The web résumé and About download share the original PDF', () => {
+test('About links to the web résumé, which offers the original PDF', () => {
   const resume = readFileSync('resume.html', 'utf8')
-  assert.match(html, /class="out resume" href="\.\/resume\.html"/)
+  assert.match(html, /<section id="about"[^]*?href="\.\/resume\.html"/)
   const pdf = 'assets/Resume/Saad_Ahmed_Game_Designer.pdf'
-  for (const page of [html, resume]) {
-    assert.ok(page.includes('href="./' + pdf + '" download="Saad_Ahmed_Game_Designer.pdf"'))
-  }
+  assert.ok(resume.includes('href="./' + pdf + '" download="Saad_Ahmed_Game_Designer.pdf"'))
   assert.equal(readFileSync(pdf).subarray(0, 5).toString(), '%PDF-')
   for (const project of projects) {
     assert.ok(resume.includes('data-project="' + project.slug + '"'))
@@ -190,16 +184,16 @@ test('The web résumé and About download share the original PDF', () => {
   }
 })
 
-test('Both pages load the shared mascot and all hero doodles have SVG exports', () => {
-  for (const page of [html,readFileSync('project.html','utf8')]) {
-    assert.ok(page.includes('src="/assets/icons/mark.svg"'))
+test('All entry points include the mode switch, shared logo and saved theme', () => {
+  for (const file of ['index.html','project.html','resume.html']) {
+    const page=readFileSync(file,'utf8')
+    assert.equal(page.match(/id="mode"/g).length,1)
+    assert.ok(page.includes('saad:pocket:mode'))
     assert.ok(page.includes('rel="icon" href="/assets/icons/mark.svg"'))
+    assert.ok(page.includes('src="/assets/studio/arachnid.svg"'))
+    assert.doesNotMatch(page,/\.mock-tools|127\.0\.0\.1/)
   }
   assert.ok(existsSync('assets/icons/mark.svg'))
-  const hero = html.match(/<div class="doodles"[^]*?<\/div>/)[0]
-  for (const [,name] of hero.matchAll(/<svg class="([^"]+)"/g)) {
-    assert.ok(existsSync('assets/doodles/'+name+'.svg'), name)
-  }
 })
 
 test('Only reviewed media folders are used by live projects', () => {
@@ -209,4 +203,13 @@ test('Only reviewed media folders are used by live projects', () => {
     assert.match(item.video, /^videos\//)
   }
   for (const item of archive) assert.match(item.image, /^archive\//)
+})
+
+
+test('WebGL-free devices have artwork for both themes and every project', () => {
+  const images=['home','about','contact',...projects.map((_,i)=>'work'+i),...archive.map((_,i)=>'archives'+(i||''))]
+  for (const mode of ['classic','comic']) for(const key of images) {
+    const path='assets/studio/'+mode+'/'+key+'.webp'
+    assert.equal(readFileSync(path).toString('ascii',8,12),'WEBP',path)
+  }
 })

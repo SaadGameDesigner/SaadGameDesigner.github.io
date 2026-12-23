@@ -1,0 +1,164 @@
+/* The case-study hooks and the hanging pin are exclusive to Comic mode. */
+.project-web{display:none}
+@media screen{
+  [data-mode=comic] .case:is(.town,.rescue,.puzzle){
+    --pin-size:min(8.6vw,120px);
+    --drop:min(11.25vw,158px);
+    --wing:calc(50% - min(11vw,152px));
+    --yellow:#ffda45
+  }
+  [data-mode=comic] .case header.wrap:has(+.project-web){
+    width:100%;padding-inline:max(6%,(100% - 1240px)/2)
+  }
+  [data-mode=comic] .case .project-web{
+    display:block;position:absolute;inset-inline:0;z-index:1;pointer-events:none;
+    height:calc(1.55 * var(--drop) + var(--pin-size));overflow:clip
+  }
+  .web-stage{
+    position:absolute;top:0;right:0;width:var(--wing);
+    height:calc(var(--drop)*1.56);isolation:isolate
+  }
+  .web-stage:before{
+    content:'';position:absolute;inset:0;z-index:-1;
+    background:url('/assets/studio/web-corner.svg') right top / 100% 100% no-repeat;
+    transform:scaleX(-1);transform-origin:top center;
+    animation:unfurl-corner .54s cubic-bezier(.2,.88,.24,1.13) backwards
+  }
+  @keyframes unfurl-corner{from{transform:translateX(42%) scale(-.16,.1)}}
+  @font-face{
+    font-family:PinNote;font-weight:600;font-display:swap;
+    src:url('/node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2') format('woff2')
+  }
+  .web-note{
+    position:absolute;right:calc(47% + var(--pin-size)*.85);top:calc(var(--drop)*.74);
+    font:600 clamp(19px,1.92vw,28px)/1 PinNote,cursive;rotate:-10deg;
+    display:flex;align-items:flex-end;gap:.3em;white-space:nowrap;transition:opacity .18s
+  }
+  .web-note svg{
+    width:1.65em;height:.96em;fill:none;stroke:var(--accent);stroke-width:3;
+    translate:0 .16em;stroke-linecap:round;stroke-linejoin:round
+  }
+  .web-stage:has(.web-charm:is(:hover,:focus-visible,:active,[aria-pressed=true])) .web-note{opacity:0}
+  .web-pivot{
+    position:absolute;top:0;left:53%;width:var(--pin-size);height:var(--drop);
+    translate:-50% 0;transform-origin:50% 0;
+    animation:pin-drop .85s var(--ease) backwards,pin-sway 5.6s ease-in-out infinite
+  }
+  @keyframes pin-drop{from{transform:translateY(-95%);opacity:0}55%{transform:translateY(10%)}80%{transform:translateY(-4%)}}
+  @keyframes pin-sway{0%,100%{rotate:-4.5deg}50%{rotate:4.5deg}}
+  .web-arm{position:absolute;inset:0;transform-origin:50% 0}
+  .web-cord{
+    position:absolute;top:0;left:50%;translate:-50% 0;width:85%;height:var(--length,100%);
+    stroke:var(--ink);stroke-width:5.4;fill:none;stroke-linejoin:round
+  }
+  .web-charm{
+    position:absolute;left:0;top:var(--length,100%);translate:0 -50%;
+    width:100%;aspect-ratio:1;border-radius:50%;pointer-events:auto;perspective:440px;
+    touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent;
+    cursor:var(--cursor-grab);filter:drop-shadow(2px 4px 0 #091027)
+  }
+  .web-charm:active{cursor:var(--cursor-grabbing)}
+  .web-charm:before{
+    content:"";position:absolute;top:-7%;left:43%;width:14%;height:17%;
+    border:2px solid var(--ink);background:linear-gradient(90deg,#9aadcf,white,#849ac4);
+    border-radius:50%;box-sizing:border-box
+  }
+  .pin-turn{
+    display:block;position:absolute;inset:0;transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.2,.8,.2,1.14),scale .32s var(--ease)
+  }
+  .web-charm[aria-pressed=true] .pin-turn{transform:rotateY(180deg)}
+  .web-charm svg{
+    position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;pointer-events:none
+  }
+  .pin-back{transform:rotateY(180deg)}
+  .web-charm:is(:hover,:focus-visible) .pin-turn{scale:1.09}
+  .web-charm:active .pin-turn{scale:.94}
+  .web-charm:after{
+    content:"";position:absolute;top:21%;right:104%;width:27%;height:38%;opacity:0;
+    background:var(--ink);clip-path:polygon(100% 48%,13% 8%,21% 0,100% 48%,0 58%,0 47%,100% 48%,24% 100%,14% 90%);
+    transform:scale(.45);transform-origin:right;transition:opacity .2s,transform .32s var(--ease)
+  }
+  .web-charm:is(:hover,:focus-visible,:active):after{opacity:1;transform:none}
+  [data-mode=comic] .case .project-web ~ main #last-word{
+    color:var(--accent);-webkit-text-stroke:.045em var(--ink);
+    paint-order:stroke fill;text-shadow:.037em .05em var(--ink)
+  }
+  [data-mode=comic] .case .project-web ~ main #last-word svg{
+    stroke-dasharray:600;animation:underline-pin .8s .15s var(--ease) backwards
+  }
+  @keyframes underline-pin{from{stroke-dashoffset:600}}
+  [data-mode=comic] .case .project-web ~ main .watch{
+    background:var(--yellow);color:var(--ink);border-radius:2px;
+    border:2px solid var(--ink);box-shadow:3px 3px var(--ink);
+    transform:skew(-5deg);transition:transform .24s var(--ease),box-shadow .24s,background .24s
+  }
+  [data-mode=comic] .case .project-web ~ main .watch>*{transform:skew(5deg)}
+  [data-mode=comic] .case .project-web ~ main .cover{border-radius:2px}
+  [data-mode=comic] .case .project-web ~ main .cover:is(:focus-visible,:hover) .watch{
+    transform:skew(-5deg) translateY(-3px);background:#ffeb90;box-shadow:4px 6px var(--ink)
+  }
+  [data-mode=comic] .case .project-web ~ main .cover:active .watch{
+    transform:skew(-5deg) translate(2px,2px);box-shadow:1px 1px var(--ink)
+  }
+  .project-web ~ main .cover:is(:hover,:focus-visible) .play-icon,
+  .project-web ~ main .cue:is(:hover,:focus-visible) .time:before{
+    animation:play-nudge .48s var(--ease)
+  }
+  @keyframes play-nudge{25%{translate:-3px}60%{translate:4px}}
+
+  /* Attach the webs to the rules, inside the existing whitespace. */
+  .project-web ~ main .opening + section,.project-web ~ footer{
+    position:relative;--strand:23px;--bug:22px;--web-width:184px
+  }
+  .project-web ~ main .opening + section:before,.project-web ~ footer:before,
+  .project-web ~ main .opening + section:after,.project-web ~ footer:after{
+    content:'';position:absolute;pointer-events:none;left:50%;translate:-50% 0
+  }
+  .project-web ~ main .opening + section:before,.project-web ~ footer:before{
+    top:-1px;width:var(--web-width);height:var(--strand);
+    background:url('/assets/studio/web-drape.svg') center/100% 100% no-repeat;transform-origin:50% 0
+  }
+  .project-web ~ main .opening + section:after,.project-web ~ footer:after{
+    top:calc(var(--strand)*.73);width:var(--bug);height:calc(var(--bug) + 1px);
+    background:url('/assets/studio/arachnid.svg') top center/contain no-repeat,
+      linear-gradient(var(--ink),var(--ink)) center bottom / 1.5px calc(100% - var(--bug)*.83) no-repeat;
+    transform:rotate(180deg);transform-origin:50% 50%;
+    transition:height .6s cubic-bezier(.25,1.6,.3,1)
+  }
+  .project-web ~ main .opening + section:is(:hover,:focus-within):after,
+  .project-web ~ footer:is(:hover,:focus-within):after{height:calc(var(--bug)*1.67)}
+  .project-web ~ footer #next-project strong{transition:transform .4s var(--ease)}
+  .project-web ~ footer #next-project:is(:hover,:focus-visible) strong{
+    transform:translateX(-5px) rotate(-1.5deg);color:var(--rust)
+  }
+  @supports (animation-timeline:view()){
+    .project-web ~ main .opening + section:before,.project-web ~ footer:before,
+    .project-web ~ main .opening + section:after,.project-web ~ footer:after{
+      animation:weave linear both;animation-timeline:view();animation-range:entry 0% cover 18%
+    }
+    @keyframes weave{from{scale:.9 .45;opacity:0}70%{scale:1 1.08;opacity:1}}
+  }
+}
+@media screen and (max-width:1024px){
+  [data-mode=comic] .case:is(.town,.rescue,.puzzle){--drop:10.7vw;--wing:35%}
+  [data-mode=comic] .case header.wrap:has(+.project-web){padding-inline:4.5%}
+  .project-web ~ main .opening + section,.project-web ~ footer{--strand:17px;--bug:16px;--web-width:136px}
+}
+@media screen and (max-width:800px){
+  [data-mode=comic] .case:is(.town,.rescue,.puzzle){
+    --drop:clamp(62px,17vw,70px);--pin-size:clamp(50px,14vw,64px);--wing:34%
+  }
+  [data-mode=comic] .case header.wrap:has(+.project-web){padding-inline:max(5%,(100% - 640px)/2)}
+  [data-mode=comic] .case .project-web ~ main #title{
+    max-width:65%;font-size:clamp(32px,10vw,42px);min-height:62px
+  }
+  .web-stage{height:calc(var(--drop)*1.57)}
+  .web-pivot{left:45%}
+  .web-note{display:none}
+  .project-web ~ main .opening + section,.project-web ~ footer{--strand:13px;--bug:13px;--web-width:106px}
+}
+@media screen and (max-width:370px){
+  [data-mode=comic] .case header.wrap:has(+.project-web){padding-inline:3%}
+  [data-mode=comic] .rescue .project-web ~ main .actions{gap:12px}
+}
