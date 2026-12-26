@@ -167,14 +167,14 @@
  <div id="tip" aria-hidden="true"><span>Drag to spin</span><svg viewBox="0 0 90 50"><path d="M2 8c19 34 59 39 54 16-4-15-22 0-7 10C63 43 78 28 83 8M68 17l16-11 3 17"/></svg></div>
  <button id="replay-stars" hidden aria-label="Collect the three stars again" title="Collect again"><svg aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
  <div id="controls" hidden>
-   <div id="hud"><span class="hearts"><svg><use href="#pixelheart"/></svg></span><strong id="score" aria-live="polite"></strong><small id="guide" class="only-comic">Jump again midair to catch a web.</small></div>
+   <div id="hud"><strong id="score" aria-live="polite"></strong><small id="guide">Hold to rise. Release to sink. Dodge the mines!</small></div>
    <div id="tuning" class="only-comic">
-    <div class="tune-title">Try the same gap</div>
-    <p>Take off early. Compare how far you can go with and without a midair catch.</p>
+    <div class="tune-title">Web rescue</div>
+    <p>A web pulls your balloon clear of a mine. It takes six seconds to recharge. Only clean dodges score.</p>
     <button id="assist" aria-pressed="true" aria-label="Web assist">Web assist <b>On</b></button>
-    <button id="retry" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Restart</button>
+    <button id="retry" aria-label="Restart flight"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Restart</button>
    </div>
-   <div id="game-keys"><button data-key="left" class="round prev" aria-label="Move left"><svg><use href="#right"/></svg></button><button data-key="right" class="round" aria-label="Move right"><svg><use href="#right"/></svg></button><button data-key="jump" class="key"><span id="jump-label">Jump</span> <svg class="up"><use href="#right"/></svg></button></div>
+   <div id="game-keys"><button data-key="left" class="round prev" aria-label="Move left"><svg><use href="#right"/></svg></button><button data-key="right" class="round" aria-label="Move right"><svg><use href="#right"/></svg></button><button data-key="lift" class="key" aria-describedby="guide">Lift <svg class="up"><use href="#right"/></svg></button></div>
    <button id="exit" class="round" aria-label="Exit game"><svg><use href="#times"/></svg></button>
  </div>
 </div>

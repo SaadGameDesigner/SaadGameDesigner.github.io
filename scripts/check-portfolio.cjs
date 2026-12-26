@@ -190,10 +190,11 @@ const check=async comic=>{
   const button=p.locator('#mode')
   assert.equal(await button.getAttribute("aria-pressed"),String(comic))
   await p.waitForFunction(()=>document.querySelector('#scene img')?.naturalWidth>50)
-  assert.equal(await p.locator('#scene img').getAttribute('alt'),comic?'Play the rooftop platformer':'Play the pocket platformer')
+  assert.equal(await p.locator('#scene img').getAttribute('alt'),comic?'Fly the balloon over the city':'Fly the balloon over the mountains')
   await p.locator('#play-game').tap()
   assert.equal(await p.locator('#assist').isVisible(),comic)
-  await p.locator('[data-key=jump]').tap()
+  await p.locator('[data-key=lift]').tap()
+  assert.match(await p.locator('#score').innerText(),/dodged/)
   await p.locator('#exit').tap()
 }
 await check(false)

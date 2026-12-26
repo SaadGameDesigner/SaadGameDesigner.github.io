@@ -156,14 +156,16 @@ export function createScene(host,game,act,projects,archive,comic,experience){
     shadow.material.opacity=(comic?.29:.47)-bob*.075
     if(device.obj.visible){
       if(now-gameTick>(playing?0:50)){
-        game.draw(time,(now-gameTick)*.001);device.map.needsUpdate=true;gameTick=now
+        game.draw((now-gameTick)*.001);device.map.needsUpdate=true;gameTick=now
       }
       const pressed=game.input
-      device.keys.A.position.z=damp(device.keys.A.position.z,pressed.has('jump')?.43:.505,35,dt)
+      device.keys.A.position.z=damp(device.keys.A.position.z,pressed.has('lift')?.43:.505,35,dt)
+      device.keys.B.position.z=damp(device.keys.B.position.z,pressed.has('dive')?.43:.505,35,dt)
+      device.cross.rotation.x=damp(device.cross.rotation.x,(pressed.has('dive')-pressed.has('lift'))*.11,30,dt)
       device.cross.rotation.y=damp(device.cross.rotation.y,(pressed.has('right')-pressed.has('left'))*.11,30,dt)
     }
     props.tick(time,dt,active)
-    // Pull the strands clear of the display while the platformer is active.
+    // Pull the strands clear of the display during flight.
     props.weave?.(active,clamp(Math.min((now-weaveStart-170)/740,1.5*idle-.45),0,1))
     renderer.render(scene,camera)
   }
@@ -181,6 +183,7 @@ export function createScene(host,game,act,projects,archive,comic,experience){
     while(!obj.userData.action&&obj.parent)obj=obj.parent
     if(obj.userData.action==='pad'){
       const p=device.cross.worldToLocal(hit.point.clone())
+      if(Math.abs(p.y)>Math.abs(p.x))return p.y>0?'lift':'dive'
       return p.x<0?'left':'right'
     }
     return obj.userData.action||'body'

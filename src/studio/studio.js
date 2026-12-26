@@ -1,7 +1,6 @@
 import {projects,archive} from '../content.js'
-import {celebrate,stopConfetti} from '../confetti.js'
-import {createGame as meadow} from './classic-game.js'
-import {createGame as rooftops} from './comic-game.js'
+import {stopConfetti} from '../confetti.js'
+import {createGame} from './balloon-game.js'
 import {isComic,installSwitch} from './mode.js'
 import {getAudio,setSound,soundOn} from './swing-audio.js'
 import {media, setImage} from '../media.js'
@@ -52,12 +51,12 @@ sound.onclick=()=>{
 let comic=isComic(),flipped=false
 const games=new Map()
 function gameFor(mode){
-  if(!games.has(mode))games.set(mode,(mode?rooftops:meadow)(tone,celebrate))
+  if(!games.has(mode))games.set(mode,createGame(mode,tone))
   return games.get(mode)
 }
 let game=gameFor(comic)
 const experience=mountExperience(tone)
-// Keep navigation and the platformer usable on browsers with WebGL disabled.
+// Keep navigation and the balloon game usable without WebGL.
 function fallback(){
   tip.hidden=true
   host.className='still'
@@ -83,15 +82,15 @@ function fallback(){
       return
     }
     img.src=stills['/assets/studio/'+(comic?'comic':'classic')+'/'+model+'.webp']
-    img.alt=[comic?'Play the rooftop platformer':'Play the pocket platformer',projects[current].title,archive[item].alt,'Saad Ahmed',null,'Email Saad'][id]
+    img.alt=[comic?'Fly the balloon over the city':'Fly the balloon over the mountains',projects[current].title,archive[item].alt,'Saad Ahmed',null,'Email Saad'][id]
     host.replaceChildren(img)
   }
   function draw(now){
     if(!playing)return
-    game.draw(now/1000,(now-stamp)/1000);stamp=now
+    game.draw((now-stamp)/1000);stamp=now
     frame=requestAnimationFrame(draw)
   }
-  host.onclick=()=>{if(!playing)action('body');else {game.press('jump');game.input.delete('jump')}}
+  host.onclick=()=>{if(!playing)action('body')}
   return {
     setTheme(){update()},
     setIndex(n){id=n;update()},project(n){current=n;update()},archive(n){item=n;update()},
@@ -100,7 +99,18 @@ function fallback(){
       host.firstElementChild.animate([{transform:'perspective(700px) rotateY(86deg)'},{transform:'perspective(700px) rotateY(0)'}],{duration:350,easing:'ease-out'})
     },
     play(on){
-      if(on){host.replaceChildren(game.canvas);draw(performance.now())}
+      if(on){
+        const screen=game.canvas
+        screen.onpointerdown=e=>{
+          if(e.button!==0)return
+          screen.setPointerCapture(e.pointerId)
+          hold(e.pointerId,'lift')
+        }
+        screen.onpointerup=screen.onpointercancel=screen.onlostpointercapture=e=>release(e.pointerId)
+        host.replaceChildren(screen)
+        stamp=performance.now()
+        draw(stamp)
+      }
       else {cancelAnimationFrame(frame);update()}
     }
   }
@@ -262,8 +272,6 @@ const assist=$('#assist')
 function toggleAssist(enabled){
   game.assist=enabled
   assist.setAttribute('aria-pressed',String(enabled))
-  assist.querySelector('b').textContent=enabled?'On':'Off'
-  $('#guide').textContent=enabled?'Jump again midair to catch a web.':'One jump per roof. No midair rescue.'
 }
 assist.onclick=()=>{toggleAssist(!game.assist);tone('tick');$('#exit').focus({preventScroll:true})}
 $('#retry').onclick=()=>{releaseAll();game.reset();tone('on');$('#exit').focus({preventScroll:true})}
@@ -274,7 +282,8 @@ function action(what,down,pointer){
   if(what==='release'){release(pointer);return}
   if(playing){
     if(what==='SELECT')stop()
-    else hold(pointer,['left','right'].includes(what)?what:'jump')
+    else if(what==='B'||what==='dive')hold(pointer,'dive')
+    else hold(pointer,['left','right'].includes(what)?what:'lift')
     return
   }
   if(active===0){start();return}
@@ -299,12 +308,12 @@ function action(what,down,pointer){
 function hold(id,key){
   if(!playing||held.has(id))return
   held.set(id,key);game.press(key)
-  $('[data-key='+key+']').classList.add('held')
+  $('[data-key='+key+']')?.classList.add('held')
 }
 function release(id){
   const key=held.get(id);held.delete(id)
   if(!key||[...held.values()].includes(key))return
-  game.input.delete(key);$('[data-key='+key+']').classList.remove('held')
+  game.input.delete(key);$('[data-key='+key+']')?.classList.remove('held')
 }
 function releaseAll(){for(const key of held.keys())release(key)}
 window.addEventListener('blur',releaseAll)
@@ -313,7 +322,7 @@ for(const key of $$('[data-key]')){
   key.onlostpointercapture=key.onpointercancel=key.onpointerup=e=>release(e.pointerId)
   key.onclick=e=>{if(!e.detail){hold('activate',key.dataset.key);setTimeout(()=>release('activate'),175)}}
 }
-const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'jump',Space:'jump',KeyW:'jump'}
+const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'lift',Space:'lift',KeyW:'lift',ArrowDown:'dive',KeyS:'dive'}
 document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||document.documentElement.hasAttribute('data-swing')||modal.open||e.metaKey||e.altKey||e.ctrlKey)return
   if(e.key==='Escape'){if(playing)stop();else menu(false);return}
@@ -380,7 +389,6 @@ const syncMode=installSwitch({
     comic=next
     game=gameFor(comic)
     scene.setTheme(comic,game,project,file,flipped)
-    $('#jump-label').textContent='Jump'
     tip.classList.remove('quiet')
     layout()
   },

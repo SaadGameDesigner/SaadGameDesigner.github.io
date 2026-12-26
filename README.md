@@ -13,7 +13,8 @@ The GitHub Pages workflow runs the install, tests and build on pushes to main. I
 - Edit the introduction, biography, experience, education and contact links in `index.html`.
 - `src/studio/studio.js` controls navigation, the game, project selection and the static fallback. `src/studio/scene.js` loads separately on WebGL 2 devices. Browsers with Data Saver enabled use the lightweight version.
 - `src/studio/models.js` builds both sets of objects. Drag the models to rotate them. Click the profile pass to flip it. `src/studio/pass.js` draws the reverse in both modes.
-- `src/studio/mode.js` handles the switch. `src/studio/home.css` loads the shared layout and scoped theme rules. The two playable demos are in `classic-game.js` and `comic-game.js`.
+- `src/studio/mode.js` handles the switch. `src/studio/home.css` loads the shared layout and scoped theme rules.
+- The handheld loops a balloon flight. Hold the screen, Lift or Space to rise and release to descend. Use the arrows to steer and down to dive. A collision restarts the run. Comic mode offers an optional web rescue. The simulation and sprites live in `src/studio/balloon-game.js` and `src/studio/balloon-art.js`. The two landscapes are in `classic-game.js` and `comic-game.js`.
 - Select all three experience tickets to trigger confetti. The replay button clears the collection. The tabs support arrow keys, Home and End.
 
 ## Editing projects

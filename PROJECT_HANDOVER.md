@@ -5,6 +5,8 @@
 **Owner** — Saad Ahmed, Game Designer. **Created** — 2026-12-25, local workspace date.
 **Source snapshot** — [499f532add2baf15099715d2b497a1c916a52eb5](https://github.com/SaadGameDesigner/SaadGameDesigner.github.io/commit/499f532add2baf15099715d2b497a1c916a52eb5) on `main`. This document was written after that commit and is separate from it.
 
+**Local update, 2026-12-27.** The game changes described below are based on `b9fc0f9959f9bde7e76ca44549d63d177a64cc4b`, which tracks this guide. The original Git, release and transfer records describe the earlier snapshot. Recheck the current checkout and deployment before assuming the balloon game is published.
+
 [Live portfolio](https://saadgamedesigner.github.io/) · [Repository](https://github.com/SaadGameDesigner/SaadGameDesigner.github.io) · [Last verified successful release, run 8](https://github.com/SaadGameDesigner/SaadGameDesigner.github.io/actions/runs/51446900652)
 
 | Need | Start here |
@@ -12,12 +14,12 @@
 | Understand the product | A playable portfolio for recruiters, game teams and peers. Classic opens first. A visitor can switch to a Spider-Man-inspired Comic treatment across the home, case studies and résumé. The focus is gameplay and level design. |
 | Understand the code | Static Vite 7.3.8 multi-page site, plain HTML, CSS, ES modules, Three.js 0.180.0, Canvas 2D and SVG. Node 24 matches CI. No application server or database. |
 | Edit the active site | [index.html](index.html) and [src/studio/studio.js](src/studio/studio.js) drive the homepage. [src/content.js](src/content.js) holds three featured games and six archives. [project.html](project.html) plus [src/project.js](src/project.js) render all case studies. [resume.html](resume.html) contains separately maintained résumé text. |
-| Understand the latest change | The 3D release includes two playable demos, ticket collection, theme-aware web effects, a swinging transition, a shared pass reverse and short Spider-Sense waves. The previous 2D entry `src/main.js` is inactive. |
+| Understand the latest change | The handheld now plays an endless balloon game in Classic and Comic. See [flight controls and tuning](#6-animations-and-interactive-systems). The previous 2D entry `src/main.js` is inactive. |
 | Run locally | Read `git status -sb` first. In a fresh clone, run `npm ci`, then `npm run dev`. For code changes, use `npm test`, `npm run build` and `npm run preview`. See [setup](#10-local-development-setup) for side effects and optional browser tests. |
 | Avoid regressions | Preserve Classic, the optional Comic skin, mobile, keyboard and WebGL-free paths. Six scene slots and three featured cartridge positions are coupled to array order. There are three different sources for résumé-related facts. |
-| Continue safely | Start with [the continuation point](#20-exact-continuation-point) and [agent instructions](#19-instructions-for-future-ai-agents). No new site feature is in progress. Confirm the next task with Saad. Never publish without a new explicit request. |
+| Continue safely | Start with [the continuation point](#20-exact-continuation-point) and [agent instructions](#19-instructions-for-future-ai-agents). Confirm the next task with Saad. Never publish without a new explicit request. |
 
-**Transfer warning.** At creation the tracked checkout was clean and the local tracking ref matched HEAD. This handover is a new local file. A fresh clone of the snapshot alone will omit it. Copy it alongside the project or bring it into the next workspace separately. Ignored originals and experiments also need a separate backup if wanted. No subscription or prior conversation is needed to run the published source.
+**Transfer warning.** The original source snapshot predates this guide. For a handoff, include the current guide and any local changes alongside the project. Ignored originals and experiments need a separate backup if wanted. No subscription or prior conversation is needed to run the published source.
 
 ### Contents
 
@@ -117,7 +119,8 @@ Tracked source map at the snapshot, with the new handover included. Grouped file
 │   │   ├── pass.js                         Shared 2D drawing of the pass reverse
 │   │   ├── experience.js, experience.css   Tabs, records, stars and fallback paper tickets
 │   │   ├── tickets.js                      3D ticket rack, labels, icons and stamps
-│   │   ├── classic-game.js, comic-game.js  Playable Canvas platformers
+│   │   ├── balloon-game.js, balloon-art.js  Endless flight, control state, sprites and parallax
+│   │   ├── classic-game.js, comic-game.js  Mountain valley and sunset skyline layers
 │   │   ├── model-webs.js                   Comic geometry on moving parts
 │   │   ├── silk.js                         Shared paths, web drawing and drag thread
 │   │   ├── sense.js                        Temporary Spider-Sense SVG bursts
@@ -133,6 +136,7 @@ Tracked source map at the snapshot, with the new handover included. Grouped file
 │   ├── pass.js, tickets.js, contact.js      Former pass, tickets and opening letter
 │   └── play-lab.js                         Earlier physics playground
 └── test/
+    ├── balloon.test.js                     Preview, flight input, looping, collisions and rescue
     ├── portfolio.test.js                   Content, navigation, templates, media and themes
     ├── physics.test.js                     Movement, throws and collision bounds
     └── doodles.test.js                     Repulsion, greeting clearance and gesture behavior
@@ -257,11 +261,11 @@ Dependencies are native browser features unless Three is specified. The followin
 | Comic webs | [modelWebs()](src/studio/model-webs.js) builds local-coordinate tube geometry per part on demand and adjusts draw ranges instead of rebuilding every frame. `scene.js` uses a 170 ms delay and 740 ms reveal and retracts it for play. [threadFor()](src/studio/silk.js) draws an SVG drag thread that retracts in 175 ms. Recheck corner coordinates and child lookups after changing meshes. |
 | Spider-Sense | [createSense()](src/studio/sense.js) adds a temporary non-interactive SVG beside the scene. `pulse()` runs on Comic entry, fresh object hover, pointer contact or a flip. `arrive()` waits 600 ms after section change. The SVG uses 100 units per world unit, subject-specific insets, red `#ff1644`, lime `#69ff25` and cyan `#00eaff`. `comic.css` animates a staggered double pulse over 1.7 s. Keep token and sparkle gaps, the duplicate guard, hidden/playing/modal/swing checks and cleanup. No permanent drawing loop. |
 
-**The two embedded platformers.** [classic-game.js](src/studio/classic-game.js) and [comic-game.js](src/studio/comic-game.js) each expose `createGame(tone, celebrate)`. They draw a 240×144 canvas with an internal `physics()` loop at 1/120 s, elapsed time clamped to 0.07 s, 0.13 s jump buffer, 0.095 s grace after leaving a ledge, speed 87, jump velocity −158 and gravity 350. Both have four platforms, three coins and a flag. Falling resets the attempt. Collect all coins and land at the flag to win, then jump to replay. Tune `ledges` and `coins` with the movement constants. This code is independent of the sticker physics.
+**Endless balloon flight.** [balloon-game.js](src/studio/balloon-game.js) exports `createFlight()` for the simulation and `createGame(comic,tone)` for integration. The idle preview pilots itself without scoring. During play, `lanes` repeats after 12 gates spaced 112 px apart. Each clean pass earns one point. Forward speed increases from 39 to 66 px/s. The simulation steps at 120 Hz with a 100 ms catch-up limit. Envelope and basket collisions trigger a short pop and automatic restart. Best scores stay in memory per theme until reload.
 
-Comic adds optional Web assist. A second jump can pull once toward an anchor 32 pixels ahead for 0.185 s. `toggleAssist()` changes the guide and button state. `start()` enables it for a new Comic run. Compare the same gap with assist off and on. The separate restart control uses the Comic game’s `reset()`. Classic exposes its reset through activation and replay, not the same public method.
+[balloon-art.js](src/studio/balloon-art.js) paints a 240×144 canvas. The background tiles come from `meadow()` in [classic-game.js](src/studio/classic-game.js) and `skyline()` in [comic-game.js](src/studio/comic-game.js). Regenerate both `assets/studio/` theme `home.webp` views after visible changes. Comic Web assist clears a colliding gate without a point, pulls the balloon into the gap and recharges over six seconds. The Comic toggle and manual restart live in `studio.js`.
 
-On home, `start()` makes header and main inert and focuses exit. `hold()`, `release()` and `releaseAll()` combine keyboard and touch input. Use A/D or left/right for movement, W, up or Space to jump, Escape to leave. The handheld buttons, on-screen controls and fallback canvas also handle input. `stop()` clears held keys and confetti, restores navigation, reconciles the theme and returns focus. Preserve pointer cancellation, blur and focus checks.
+On home, `start()` makes header and main inert and focuses exit. `hold()`, `release()` and `releaseAll()` combine keyboard and touch input. Steer with A/D or left/right. Hold Lift, the screen, the handheld A button, Space, W or up to rise. Release to descend. The handheld B button, S and down dive faster. Escape exits. The handheld buttons, on-screen controls and fallback canvas also handle input. `stop()` clears held keys and confetti, restores navigation, reconciles the theme and returns focus. Preserve pointer cancellation, blur and focus checks.
 
 ### Inner-page interactions
 
@@ -396,7 +400,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-- `npm test` maps to `node --test`. There are 27 top-level tests in this snapshot. [portfolio.test.js](test/portfolio.test.js) has 18 structural, asset and content tests, [physics.test.js](test/physics.test.js) has six and [doodles.test.js](test/doodles.test.js) has three. Some inspect source text and will need thoughtful updates after a refactor.
+- `npm test` maps to `node --test`. The balloon update brings the suite to 32 tests, including five in [balloon.test.js](test/balloon.test.js). [portfolio.test.js](test/portfolio.test.js) has 18 structural, asset and content tests, [physics.test.js](test/physics.test.js) has six and [doodles.test.js](test/doodles.test.js) has three. Some inspect source text and will need thoughtful updates after a refactor.
 - `npm run build` maps to `vite build` and regenerates `dist/`. `npm run preview` maps to `vite preview`. Rebuild before checking new source in production preview. Open `http://127.0.0.1:4173/`, `/resume.html` and a `/project.html?project=...` URL on that server.
 - [scripts/check-portfolio.cjs](scripts/check-portfolio.cjs) is an additional check, outside the npm scripts and Pages job. With a preconfigured environment where `require('playwright')` resolves and Chrome is available, use this from a second terminal while preview runs.
 
@@ -409,7 +413,7 @@ The script defaults to `http://127.0.0.1:4173/`. Its optional `PORTFOLIO_URL` mu
 ### Manual acceptance checklist
 
 - [ ] Start with a fresh browser context in Classic. Enter Comic, return, skip mid-swing with Escape, reload and follow links across pages. Check the anchor and active navigation.
-- [ ] Drag and tap each object. Use the keyboard equivalents. Finish the demo in each mode and compare Comic Web assist on and off. Exit with Escape. Check sound defaults off.
+- [ ] Drag and tap each object. Use the keyboard equivalents. Dodge mines in each mode, check scoring, automatic restart and the fallback canvas and compare Comic Web assist on and off. Exit with Escape. Check sound defaults off.
 - [ ] Visit all three studies, play actual clips and cues, close dialogs, go back to the matching cartridge and follow Next through a full cycle. Try an unknown slug and the old town alias.
 - [ ] Check all six TV images and descriptions, flip the pass twice, collect three unique stars and replay, inspect the email target and copy feedback without sending mail.
 - [ ] Check résumé stickers, section links, progress, flag, cartridges, PDF and print previews. Verify current links in the downloaded PDF separately.
@@ -506,12 +510,12 @@ This table describes the source snapshot. COMPLETED means implemented, not certi
 | --- | --- | --- |
 | Live 3D release | COMPLETED | Committed and previously published. Run 8 succeeded. |
 | Classic and Comic, navigation and persistence | COMPLETED | Shared three-page switch, pre-paint restore, two-way swing, Escape and cross-tab sync. |
-| Models, rotation, handheld and two playable demos | COMPLETED | One lazy Three scene, static path and separate 2D game fallback. |
+| Models, rotation and handheld game | COMPLETED | Shared endless balloon flight in two themes, with a canvas fallback. Verify publication separately. |
 | Selected work and archives | COMPLETED | Three cases, real local recordings, chapter and moment links, six list rows and TV previews. |
 | About, experience, education and contact | COMPLETED | Portrait pass, three ticket panels, confetti, mail, copy and profiles. |
 | Web résumé and PDF | COMPLETED | Four reading sections, three cartridges, four draggable doodles, diamond progress and download. |
 | Comic enhancements | COMPLETED | Model webs, tether, case charms, styled résumé, swing and Spider-Sense waves. |
-| Media optimization and tests | COMPLETED | Small WebPs, URL-based loading, 27 tests and an optional browser script. See testing limits below. |
+| Media optimization and tests | COMPLETED | Small WebPs, URL-based loading, 32 local tests and an optional browser script. See testing limits below. |
 | Continuity transfer | IN PROGRESS | The guide is local. The owner’s next account or workspace and its copy of the file have not been confirmed. |
 | Game design experiments | PLANNED | Proposals in the three studies. No observed outcomes or implementation promised. |
 | Pages artifact handling | KNOWN ISSUE | Missing or duplicate artifact on some runs, most recent release recovered via a fresh dispatch. |
@@ -535,7 +539,7 @@ This table describes the source snapshot. COMPLETED means implemented, not certi
 - **Performance.** A visible 3D canvas animates continuously. Warmed mode sets and decoded image promises can retain memory. The town clip is the largest active video. Avoid eagerly starting clips, decoding unnecessary full-size images or introducing another continuous render loop.
 - **Browsers.** Test native dialog, inert, storage permissions, CSS `:has()`, viewport units, Web Animations, pointer capture, video seeking and WebGL context loss. The startup fallback does not establish seamless recovery from every mid-session GPU failure. Restricted storage can prevent persistence. View-timeline enhancements are optional.
 - **Editorial and distribution.** Verify gameplay claims against matching source, builds or owner evidence before tightening numbers. Confirm permission and attribution for third-party, fan-themed and AI-assisted materials before reusing them elsewhere. No comprehensive rights review or user-study dataset is present.
-- **Unfinished scope.** No pending website patch or approved redesign was found. Historical requests for a homepage typewriter, throwing the homepage doodles, grayscale hover, separate pause controls or a click-to-open letter do not describe the current homepage. Some existed in the earlier site. Do not revive them automatically.
+- **Unfinished scope.** Historical requests for a homepage typewriter, throwing the homepage doodles, grayscale hover, separate pause controls or a click-to-open letter do not describe the current homepage. Some existed in the earlier site. Do not revive them automatically.
 
 ## 16. Future development roadmap
 
@@ -626,12 +630,12 @@ Use these recipes only for a requested change. Start with `git status -sb`. Chec
 
 | Question | Answer at the snapshot |
 | --- | --- |
-| What was completed most recently on the site? | The optional Comic skin, shared mode persistence, project webs, 3D experience tickets, shared pass reverse, swing transition, responsive work and final Spider-Sense placement were shipped together in `499f532`. |
-| Which files were the last visual edit? | `src/studio/sense.js`, `src/studio/scene.js`, `src/studio/studio.js` and `src/studio/comic.css`. Waves in Comic respond to the current object, clear for play and avoid the coin, stars and envelope sparkle. Related work lives in `src/studio/pass.js`, `models.js` and `model-webs.js`. |
-| What is the last known working state? | The owner reports the site live. The run 8 job log for the snapshot records 27 tests passed, zero failures, a successful build and a successful Pages deployment. The browser script covers both themes, interaction and fallback paths, but the release workflow does not run it. No new browser session, live HTTP check or local test run was performed for this handover. |
-| What happened afterwards? | Saad worked on a promotional CapCut reel, requested two transparent frame overlays and discussed LinkedIn and Instagram captions. These are separate from the site. Actual social publication is unverified. The latest task is this continuity guide. |
-| Outstanding work | No uncommitted website edits were found on entry. `PROJECT_HANDOVER.md` is the only new local document. No commit or deployment of the guide was requested. No additional website feature is underway. |
-| Pending decisions | How Saad wants to retain the guide across accounts, whether to reconcile professional wording and implementation credits, and which future feature to prioritize. No approval to redesign or change deployment logic is implied. |
+| What changed most recently? | The local balloon game replaces the platformers in both handheld themes. Start with `src/studio/balloon-game.js`, `src/studio/balloon-art.js` and `test/balloon.test.js`. Controls are in `index.html`, `studio.js` and `scene.js`. |
+| Which assets changed? | `src/studio/classic-game.js` and `src/studio/comic-game.js` draw the two landscapes. Both `assets/studio/classic/home.webp` and `assets/studio/comic/home.webp` were captured from the new 3D scene. Preserve the existing Spider-Sense and model web effects outside play. |
+| What is the last known working state? | The balloon update passed 32 local tests, the production build and the Chrome portfolio suite. Additional checks covered the actual 3D buttons, keyboard, touch emulation, automatic replay, web rescue and WebGL-free play. Physical phone testing is outstanding. The earlier successful Pages run 8 predates this update. |
+| What happened between releases? | Saad worked on a promotional CapCut reel and social captions, then requested a continuity guide and this balloon game. The promotional work is separate from the site. |
+| Outstanding work | The handover is tracked in the local baseline. The balloon game, updated fallback images, controls, tests and notes are local changes. Check Git before editing. No push or deployment was requested for this game update. |
+| Pending decisions | Saad can review flight feel and difficulty before deciding whether to publish. The earlier career wording and credit questions remain open. |
 | What was not recovered? | A complete archive of every prior conversation, every pre-Git prototype and design decision, original game code and validation datasets, independent verification of every claim and video frame, or a current audit of remote settings, authentication and real devices. |
 
 **Recommended next step.** Preserve this file outside the expiring conversation. On the next machine or account, open the existing checkout or clone the repository, bring in this document and compare HEAD, branch and status. Confirm that all required assets are present. For an authorized development session, establish a baseline with [section 10](#10-local-development-setup) before changing anything. If the purpose is only onboarding, stop after the read-only checks and ask what Saad wants to work on.

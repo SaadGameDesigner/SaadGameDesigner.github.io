@@ -108,7 +108,8 @@ dialog h4{font-size:22px;letter-spacing:-.05em;border-top:1px solid var(--line);
 #game-keys,#hud,#exit{position:absolute}
 #game-keys,#hud{left:50%;transform:translateX(-50%);gap:14px}
 #hud{top:3vh;flex-direction:column;gap:6px;font-size:clamp(16px,1.5vw,22px);width:85%;letter-spacing:-.035em;text-align:center}
-#hud .hearts{margin:0}
+#hud small{font-size:clamp(12px,1.1vw,15px);font-weight:550;letter-spacing:0;text-wrap:balance}
+#hud strong{font-variant-numeric:tabular-nums}
 #game-keys{bottom:6vh}
 #game-keys .round,#exit{background:var(--paper);width:52px;height:52px;color:var(--ink)}
 #game-keys .round.held{background:var(--ink);color:white}
@@ -163,7 +164,7 @@ dialog h4{font-size:22px;letter-spacing:-.05em;border-top:1px solid var(--line);
  .pager{margin-top:18px}
  #contact h2 br{display:none}#contact h2 br:after{content:' '}
  #contact h2{max-width:11ch}
- #hud{max-width:72%;font-size:17px}
+ #hud{max-width:min(72%,100% - 138px);font-size:17px}
  #exit{top:12px;right:12px}
  #game-keys{bottom:11%}
 }
@@ -187,13 +188,13 @@ dialog h4{font-size:22px;letter-spacing:-.05em;border-top:1px solid var(--line);
  #game-keys .key{margin-left:auto}
  #exit{width:38px;height:38px}
  #hud{top:4px;font-size:14px}
- #hud .hearts{display:none}
+ #hud small{display:none}
 }
 
 body.modal{overflow:hidden}
 .still canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92%,90svh)!important;height:auto!important;image-rendering:pixelated;box-shadow:0 8px #171619,0 29px 47px #65564445;border:14px solid #262628;border-radius:27px}
 .held{touch-action:none}
-#game-keys::before{content:'Move with ← → or A / D. Jump with Space.';position:absolute;bottom:-28px;font-size:13px;white-space:nowrap;text-align:center;width:100%}
+#game-keys::before{content:'← → Steer    ·    Space Lift    ·    ↓ Dive';position:absolute;bottom:-28px;font-size:13px;white-space:pre;text-align:center;width:100%}
 @media(pointer:coarse),(max-height:550px){#game-keys::before{display:none}}
 
 @media(min-width:901px) and (min-height:680px){
