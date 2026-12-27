@@ -1,4 +1,5 @@
 import {projects,archive} from '../content.js'
+import {createProjectLinks} from '../project-links.js'
 import {stopConfetti} from '../confetti.js'
 import {createGame} from './balloon-game.js'
 import {isComic,installSwitch} from './mode.js'
@@ -162,6 +163,8 @@ function change(n,animate=true){
   $('#title').textContent=data.title
   $('#summary').textContent=data.brief
   $('#role').textContent=data.focus
+  $('#project .project-links')?.remove()
+  if(data.action)$('#role').after(createProjectLinks(data))
   $('#study').href='./project.html?project='+data.slug
   $$('#dots button').forEach((btn,i)=>i===project?btn.setAttribute('aria-current','true'):btn.removeAttribute('aria-current'))
   if(animate){

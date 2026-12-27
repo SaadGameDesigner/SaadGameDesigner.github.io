@@ -29,7 +29,20 @@ const cap=async name=>assert.equal(await p.evaluate(()=>document.documentElement
 await p.goto(base,{waitUntil:'networkidle'})
 await p.locator('#audio').click()
 await go('work')
+const luckyUrls=[
+  'https://saadiiigames.itch.io/save-your-lucky-number',
+  'https://github.com/SaadGameDesigner/SaveYourLuckyNumber-UnityJAM-26'
+]
+const destinations=links=>links.evaluateAll(items=>items.map(a=>a.href))
+const cardLinks=p.locator('#role + .project-links a')
+assert.deepEqual(await destinations(cardLinks),luckyUrls)
+await p.locator('#prev').click()
+assert.deepEqual(await cardLinks.allTextContents(),['Play on itch.io ↗','View on GitHub ↗'])
+await cap('Life Skills Adventure links')
 await p.locator('#next').click()
+assert.deepEqual(await destinations(cardLinks),luckyUrls)
+await p.locator('#next').click()
+assert.equal(await cardLinks.count(),0)
 await mode(true,false)
 assert.equal(await p.locator('#title').textContent(),'Find the Difference')
 assert.equal(await p.locator('body').getAttribute('data-section'),'work')
@@ -67,6 +80,18 @@ for(const [name,slug] of [['magnifying glass','find-the-difference'],['shopping 
   }
   assert.equal(await charm.getAttribute('aria-pressed'),'true')
   await cap(slug)
+  const links=p.locator('.opening .project-links a')
+  if(slug==='life-skills-adventure'){
+    assert.deepEqual(await destinations(links),[
+      'https://saadiiigames.itch.io/life-skills-adventure',
+      'https://github.com/SaadGameDesigner/Life-Skills-Adventure.'
+    ])
+  }else if(slug==='save-your-lucky-number'){
+    assert.deepEqual(await destinations(links),luckyUrls)
+    assert.deepEqual(await destinations(p.locator('.credits .project-link')),luckyUrls)
+  }else assert.equal(await links.count(),0)
+  assert.ok(await links.evaluateAll(items=>items.every(a=>
+    a.target==='_blank' && a.relList.contains('noopener') && a.querySelector('img')?.naturalWidth>0)))
   await p.locator('.cover').click()
   await p.waitForFunction(()=>document.querySelector('dialog[open] video')?.readyState>=2)
   await p.keyboard.press('Escape')

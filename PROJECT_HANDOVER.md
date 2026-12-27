@@ -297,7 +297,9 @@ The site has three featured studies and six archive entries. All records are in 
 
 ### Save Your Lucky Number
 
-[Case study](https://saadgamedesigner.github.io/project.html?project=save-your-lucky-number) · [Play on itch.io](https://saadiiigames.itch.io/save-your-lucky-number) · [Jam comment](https://itch.io/post/17901030)
+[Case study](https://saadgamedesigner.github.io/project.html?project=save-your-lucky-number) · [Play on itch.io](https://saadiiigames.itch.io/save-your-lucky-number) · [View on GitHub](https://github.com/SaadGameDesigner/SaveYourLuckyNumber-UnityJAM-26) · [Jam comment](https://itch.io/post/17901030)
+
+The homepage card, case study and credits share the itch.io and GitHub links. Update `action.href` and `repository` in `src/content.js`.
 
 - **Ownership and context.** `projects[0]`, `save-your-lucky-number`, `rescue`, `showRescueStudy()`. Solo game design and Unity development per the case, Unity WebGL, Official 2026 Unity Game Jam. Saad identifies the rescue loop, arena pacing and gameplay tuning as his contribution.
 - **Decision.** An invulnerable ship can block a shot for the vulnerable numbered planet. Shoot the planet for a nudge or dash into it for a larger correction. Close calls charge a six-second offensive Overdrive. An upper-edge warning gives time to react while the simultaneous enemy cap rises from 3 at start to 4 at 30 s and 5 at 75 s.
@@ -316,9 +318,10 @@ The site has three featured studies and six archive entries. All records are in 
 
 ### Life Skills Adventure
 
-[Case study](https://saadgamedesigner.github.io/project.html?project=life-skills-adventure)
+[Case study](https://saadgamedesigner.github.io/project.html?project=life-skills-adventure) · [Play on itch.io](https://saadiiigames.itch.io/life-skills-adventure) · [View on GitHub](https://github.com/SaadGameDesigner/Life-Skills-Adventure.)
 
-- **Ownership and context.** `projects[2]`, `life-skills-adventure`, `town`, `showTownStudy()`. “Little Town Learning” is the subtitle. The project route also recognizes `little-town-learning`. University team educational browser game. Credit Saad’s game and level design, including proposing the shopping list. Use “we” for team work and “a friend” for the collaborator. No public game link is configured.
+- **Ownership and context.** `projects[2]`, `life-skills-adventure`, `town`, `showTownStudy()`. “Little Town Learning” is the subtitle. The project route also recognizes `little-town-learning`. University team educational browser game. Credit Saad’s game and level design, including proposing the shopping list. Use “we” for team work and “a friend” for the collaborator.
+- **Public links.** Edit `action.href` and `repository` in `src/content.js`. The GitHub repository name ends in a period. Keep it when copying the browser URL. `src/project-links.js` and `src/project-links.css` supply the row below My role on the homepage and below Watch gameplay in the case study. The logos are `assets/icons/itchio.svg` and `assets/icons/github.svg`.
 - **Decision.** Turn everyday choices into actions. Six products require 13 items. A child counts and drags groceries into a basket. Wrong picks get immediate retries. After 14 seconds of inactivity, Pip names one missing item. The page describes prototyping with Google Labs’ Pillowfort. Four stops can be visited freely. Ten bus decisions follow travel order. Queue feedback and the choice to return a toy show consequences for others.
 - **Evidence and proposed test.** Controls and instructions were checked at all four stops. This does not establish a learning outcome. For the proposed comparison, both groups receive the same item-name hint and only one gets a drag demonstration. Compare correct placement without another prompt.
 - **Media and edits.** `town-menu.webp`, `town-grocery.webp` and `town-bus.webp`. Video stem `life-skills-adventure`. Chapters are Grocery Store 0:07, Family House 0:58, Restaurant 1:52 and Bus Station 2:38. The three-apples cue is 0:20, queue 2:57 and lost toy 3:31. Keep `chapters`, `missions`, `moment`, `town.busMoment` and `town.lostMoment` aligned. Two stills are regenerated from the grocery and queue cues. Keep this independent of any local game server.

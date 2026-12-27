@@ -3,6 +3,7 @@ import {projectWeb} from './studio/project-web.js'
 import { framePortraits, mountGameplay, setImage } from './media.js'
 import '@fontsource-variable/dm-sans'
 import { projects } from './content.js'
+import { createProjectLinks } from './project-links.js'
 
 const slug = new URLSearchParams(location.search).get('project')
 const index = projects.findIndex(p => p.slug === slug || p.previousSlug === slug)
@@ -44,7 +45,7 @@ function showRescueStudy(project) {
   still.append($('#cover'), make('figcaption', study.capture))
   const watch = $('.cover')
   watch.setAttribute('aria-label', 'Watch gameplay')
-  actions.append(watch, $('#play'))
+  actions.append(watch, $('.project-links'))
   overview.append(byline, make('p', study.ownership), actions)
   $('.opening .spread').replaceWith(overview, still)
 
@@ -83,9 +84,7 @@ function showRescueStudy(project) {
   $('.reflection').before(feedback)
   const credits = make('section')
   credits.className = 'credits'
-  const play = $('#play').cloneNode(true)
-  play.removeAttribute('id')
-  credits.append(make('h2', 'Credits'), make('p', study.credits), play)
+  credits.append(make('h2', 'Credits'), make('p', study.credits), createProjectLinks(project))
   $('.reflection').after(credits)
 }
 
@@ -139,7 +138,7 @@ function showTownStudy(project, cue) {
   subtitle.after(context)
   $('#focus').remove()
   const screen = $('#cover')
-  overview.append($('.cover'))
+  overview.append($('.cover'), $('.project-links'))
   const groceryMoment = $('#moment')
   showTownMoment(groceryMoment, study.groceryImage, true)
   $('.opening .spread').append(groceryMoment)
@@ -235,13 +234,7 @@ if (index < 0) {
   setImage(cover, project.detailImage || project.image, coverSize)
   cover.alt = project.detailAlt || project.alt
   framePortraits(cover, project)
-  if (project.action) {
-    const link = $('#play')
-    link.href = project.action.href
-    link.textContent = project.action.label + ' ↗'
-    link.setAttribute('aria-label', project.action.accessibleLabel)
-    link.hidden = false
-  }
+  if (project.action) $('.overview').append(createProjectLinks(project, $('#play')))
   const cue = setupPlayer(project)
   if (project.town) {
     showTownStudy(project, cue)
